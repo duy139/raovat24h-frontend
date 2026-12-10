@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chính Sách Bảo Mật - RaoVat24H</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            word-wrap: break-word;
+        }
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 30px 24px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            border-right: 1px solid rgba(0, 0, 0, 0.08);
+            background-color: rgba(244, 246, 249, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .logo-container img {
+            max-width: 180px;
+            height: auto;
+            object-fit: contain;
+        }
+        .sidebar-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #666;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+        }
+        .menu-item {
+            margin-bottom: 4px;
+        }
+        .menu-link {
+            display: block;
+            padding: 10px 12px;
+            color: #444;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .menu-link:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+            color: #000;
+            padding-left: 16px;
+        }
+        .wrapper {
+            background-color: #fff;
+            padding: 40px 50px 60px 50px;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.02);
+            text-align: justify;
+        }
+        .anchor-section {
+            scroll-margin-top: 30px;
+        }
+        h1 {
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #000;
+            letter-spacing: 0.5px;
+        }
+        .sub-title {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 16px; 
+            margin-top: 0;
+            color: #444;
+        }
+        h2 {
+            text-transform: uppercase;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 35px;
+            margin-bottom: 14px;
+            color: #111;
+            border-left: 4px solid #000;
+            padding-left: 10px;
+        }
+        h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        p, li {
+            font-size: 15px;
+            margin-bottom: 14px;
+            color: #333;
+        }
+        ul, ol {
+            padding-left: 24px;
+            margin-top: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .date-updated {
+            text-align: center;
+            font-style: italic;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #000;
+        }
+        .footer-contact {
+            margin-top: 50px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .footer-contact h3 {
+            margin-top: 0;
+            text-transform: uppercase;
+            color: #000;
+            border-left: none;
+            padding-left: 0;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #000;
+        }
+        .academic-note {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+            text-align: center;
+            font-style: italic;
+            font-size: 13px;
+            color: #888;
+        }
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            body {
+                background-color: #fff;
+            }
+            .wrapper {
+                padding: 24px 16px 40px 16px;
+                box-shadow: none;
+            }
+            h1 {
+                font-size: 19px;
+            }
+            .sub-title {
+                font-size: 14px;
+            }
+            h2 {
+                font-size: 14px;
+            }
+            p, li {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <aside class="sidebar">
+        <div class="logo-container">
+            <img src="../src/assets/raovat24h_header_logo.png" alt="RaoVat24H Logo">
+        </div>
+        <div class="sidebar-title">CHÍNH SÁCH BẢO MẬT</div>
+        <ul class="menu-list">
+            <li class="menu-item"><a href="#bm-mucdich" class="menu-link">1. Mục đích thu thập</a></li>
+            <li class="menu-item"><a href="#bm-phamvi" class="menu-link">2. Các loại dữ liệu</a></li>
+            <li class="menu-item"><a href="#bm-nguyentac" class="menu-link">3. Nguyên tắc bảo mật</a></li>
+            <li class="menu-item"><a href="#bm-quyenxoa" class="menu-link">4. Quyền xóa tài khoản</a></li>
+        </ul>
+    </aside>
+
+    <main class="wrapper">
+        <h1>CHÍNH SÁCH BẢO MẬT VÀ XỬ LÝ DỮ LIỆU CÁ NHÂN</h1>
+        <p class="sub-title">Hệ thống Thương mại Điện tử RaoVat24H</p>
+        
+        <div class="date-updated">
+            Có hiệu lực từ: Ngày 01 tháng 01 năm 2026<br>
+            Cập nhật bổ sung lần cuối: Ngày 27 tháng 03 năm 2026
+        </div>
+
+        <h2 id="bm-mucdich" class="anchor-section">1. Mục đích và Phạm vi thu thập thông tin</h2>
+        <p>RaoVat24H thực hiện việc thu thập dữ liệu do Người dùng chủ động cung cấp hoặc dữ liệu được ghi nhận tự động từ hệ thống nhằm phục vụ các mục đích cốt lõi sau:
+            <ul>
+                <li>Xác thực chính xác danh tính người dùng, xác minh số điện thoại qua mã OTP để phục vụ công tác quản lý, phòng chống tài khoản ảo, ngăn chặn từ sớm các hành vi lừa đảo chiếm đoạt tài sản và các hoạt động phá hoại hệ thống.</li>
+                <li>Cung cấp và tối ưu hóa các tính năng cốt lõi của ứng dụng như: Gợi ý tin đăng phù hợp dựa trên khu vực địa lý, hỗ trợ định vị vị trí người bán (Location-based services), tối ưu hóa tốc độ tìm kiếm tin rao vặt xung quanh người dùng.</li>
+                <li>Tiếp nhận phản hồi, giải quyết các tranh chấp phát sinh giữa các bên giao dịch, xử lý các khiếu nại kỹ thuật và gửi các thông báo quan trọng liên quan đến cập nhật chính sách, bảo trì hệ thống hoặc chương trình ưu đãi định kỳ.</li>
+            </ul>
+        </p>
+
+        <h2 id="bm-phamvi" class="anchor-section">2. Chi tiết các loại Dữ liệu thu thập</h2>
+        <p>2.1. <span class="highlight">Dữ liệu cá nhân do Người dùng cung cấp trực tiếp:</span> Bao gồm họ và tên đầy đủ, số điện thoại liên lạc, địa chỉ email đăng nhập, ảnh đại diện (avatar), thông tin địa chỉ giao dịch, và thông tin tài khoản ngân hàng hoặc ví điện tử (nếu có phát sinh giao dịch thanh toán hoặc rút tiền).</p>
+        <p>2.2. <span class="highlight">Dữ liệu kỹ thuật do Hệ thống tự động ghi nhận:</span> Bao gồm địa chỉ IP của thiết bị truy cập, mã định danh thiết bị di động duy nhất (Device ID / IMEI), loại thiết bị, phiên bản hệ điều hành (iOS/Android), lịch sử tìm kiếm, bản ghi nhật ký hoạt động (System Logs), thời gian truy cập cụ thể, và tọa độ vị trí GPS tương đối khi Người dùng cho phép ứng dụng truy cập quyền vị trí.</p>
+
+        <h2 id="bm-nguyentac" class="anchor-section">3. Nguyên tắc Lưu trữ, Bảo mật và Chia sẻ dữ liệu</h2>
+        <p>3.1. <span class="highlight">Thời gian và Hạ tầng lưu trữ:</span> Toàn bộ dữ liệu cá nhân thu thập được mã hóa một chiều bằng các thuật toán bảo mật tiên tiến và lưu trữ an toàn trên hệ thống hạ tầng điện toán đám mây (Cloud Server) tuân thủ nghiêm ngặt các tiêu chuẩn bảo mật quốc tế. Dữ liệu sẽ được lưu trữ không thời hạn cho đến khi có yêu cầu xóa bỏ hợp pháp từ phía Người dùng hoặc khi Nền tảng ngừng hoạt động hoàn toàn.</p>
+        <p>3.2. <span class="highlight">Cam kết tuyệt đối không thương mại hóa dữ liệu:</span> RaoVat24H cam kết bằng văn bản: <span class="highlight">Tuyệt đối không thực hiện hành vi mua bán, trao đổi, chuyển nhượng hoặc tiết lộ thông tin cá nhân của bất kỳ Người dùng nào cho bên thứ ba</span> vì mục đích quảng cáo, tiếp thị, định danh dữ liệu hoặc các mục đích thương mại khác khi chưa được sự đồng ý bằng văn bản của Người dùng.</p>
+        <p>3.3. <span class="highlight">Trường hợp ngoại lệ cung cấp thông tin theo luật định:</span> Chúng tôi chỉ buộc phải trích xuất và cung cấp thông tin cá nhân, lịch sử đăng tin, dữ liệu log chat của Người dùng khi nhận được Quyết định, Lệnh hoặc Yêu cầu chính thức bằng văn bản từ Tòa án nhân dân, Viện kiểm sát nhân dân hoặc Cơ quan Cảnh sát Điều tra có thẩm quyền theo đúng trình tự và quy định của pháp luật Việt Nam hiện hành.</p>
+
+        <h2 id="bm-quyenxoa" class="anchor-section">4. Quyền của Người dùng đối với Dữ liệu và Quy trình xóa tài khoản</h2>
+        <p>4.1. Người dùng có toàn bộ các quyền hợp pháp đối với dữ liệu cá nhân của mình, bao gồm quyền truy cập, chỉnh sửa thông tin trực tiếp trong phần quản lý hồ sơ, quyền phản đối xử lý dữ liệu và quyền yêu cầu xóa bỏ hoàn toàn thông tin cá nhân khỏi hệ thống.</p>
+        <p>4.2. <span class="highlight">Quy trình thực thi quyền xóa tài khoản (Account Deletion):</span> 
+            <ul>
+                <li>Người dùng có thể chủ động gửi yêu cầu xóa bỏ vĩnh viễn tài khoản thông qua tính năng "Yêu cầu xóa tài khoản" có sẵn trong mục Hồ sơ của tôi (Web) hoặc Cài đặt của Ứng dụng, hoặc gửi yêu cầu hỗ trợ qua email chính thức của Ban quản trị.</li>
+                <li><span class="highlight">Giai đoạn chờ (07 ngày):</span> Sau khi lệnh xóa được ghi nhận thành công, hệ thống sẽ đưa tài khoản vào trạng thái đóng băng và chờ xóa trong vòng <span class="highlight">07 ngày liên tục</span>. Trong thời gian này, tất cả các tin đăng của tài khoản sẽ bị ẩn hoàn toàn khỏi chế độ công khai. Người dùng có thể tự động hủy bỏ lệnh xóa bất kỳ lúc nào bằng cách thực hiện đăng nhập lại vào hệ thống.</li>
+                <li><span class="highlight">Xóa bỏ vĩnh viễn:</span> Ngay sau khi kết thúc thời hạn 07 ngày chờ đợi mà không có hành vi đăng nhập hủy lệnh, hệ thống máy chủ sẽ tự động thực hiện lệnh xóa vĩnh viễn, không thể đảo ngược đối với toàn bộ thông tin định danh cá nhân, lịch sử giao dịch, log chat và tin đăng liên quan ra khỏi cơ sở dữ liệu vật lý. Mọi thông tin sau thời điểm này sẽ không thể khôi phục lại dưới bất kỳ hình thức nào.</li>
+            </ul>
+        </p>
+
+        <div class="footer-contact">
+            <h3>THÔNG TIN LIÊN HỆ VÀ ĐẠI DIỆN PHÁP LÝ</h3>
+            <p><strong>Ban Quản Trị Hệ Thống Thương Mại Điện Tử RaoVat24H</strong></p>
+            <p><span class="highlight">Địa chỉ văn phòng điều hành:</span> Khu vực Hóc Môn, Thành phố Hồ Chí Minh, Việt Nam.</p>
+            <p><span class="highlight">Bộ phận Chăm sóc Khách hàng & Hỗ trợ Kỹ thuật:</span> support@raovat24h.vn</p>
+            <p><span class="highlight">Bộ phận Pháp chế & Giải quyết Khiếu nại:</span> legal@raovat24h.vn</p>
+        </div>
+
+        <div class="academic-note">
+            * Lưu ý: Đây là sản phẩm thuộc đồ án môn học phục vụ mục đích báo cáo và nghiệm thu qua môn. Tất cả các thông tin, thương hiệu, điều khoản pháp lý, cơ chế hoạt động và chính sách bảo mật hiển thị trên trang này hoàn toàn là nội dung mô phỏng, không có giá trị áp dụng hay ràng buộc trong thực tế pháp lý.
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

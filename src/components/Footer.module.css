@@ -1,0 +1,143 @@
+/* src/components/Footer.module.css */
+
+.footer {
+    background-color: #f7f7f7;
+    padding: 40px 0 20px 0;
+    border-top: 1px solid #e0e0e0;
+    font-family: Arial, sans-serif;
+}
+
+.footerContent {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+}
+
+/* --- CỘT CHUNG --- */
+.column {
+    flex: 1 1 200px; /* Cho phép co giãn và tối thiểu 200px */
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.columnTitle {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* --- CỘT 1: LOGO VÀ MÔ TẢ --- */
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.logoText {
+    color: #333; /* Màu chữ chính */
+}
+
+/* Thay đổi màu chữ Rao vặt 24H thành vàng */
+.logoText:last-child {
+    color: #ffba00; /* Màu vàng từ Header */
+}
+
+.description {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.socialIcons {
+    display: flex;
+    gap: 15px;
+}
+
+.socialIcon {
+    color: #888;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.socialIcon:hover {
+    color: #ffba00; /* Hiệu ứng hover màu vàng */
+}
+
+/* --- CỘT LINKS (2 & 3) --- */
+.link {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+.link:hover {
+    color: #ffba00;
+}
+
+/* --- CỘT 4: TẢI ỨNG DỤNG --- */
+.appButton {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #e9e9e9;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.appButton:hover {
+    background-color: #ddd;
+}
+
+/* --- FOOTER BOTTOM --- */
+.footerBottom {
+    border-top: 1px solid #e0e0e0;
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footerBottom p {
+    font-size: 0.8rem;
+    color: #888;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* --- Responsive design --- */
+@media (max-width: 768px) {
+    .footerContent {
+        justify-content: flex-start;
+        gap: 20px;
+    }
+    
+    .column {
+        flex: 1 1 45%; /* 2 cột trên tablet */
+    }
+    
+    .column:first-child {
+        flex: 1 1 100%; /* Giới thiệu chiếm trọn hàng đầu */
+    }
+}
+
+@media (max-width: 480px) {
+    .column {
+        flex: 1 1 100%; /* 1 cột trên mobile */
+    }
+}

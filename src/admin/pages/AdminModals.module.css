@@ -1,0 +1,241 @@
+/* --- MODAL CHUNG --- */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Ưu tiên cao nhất */
+    animation: fadeIn 0.2s ease-in-out;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modalContent {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 95%;
+    max-width: 900px; /* Rộng hơn để chứa bảng so sánh */
+    max-height: 90vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* --- HEADER MODAL --- */
+.modalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.modalTitle h3 {
+    margin: 0;
+    color: #333;
+    font-size: 1.4rem;
+}
+
+.modalTitle p {
+    margin: 5px 0 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.jsonToggleBtn {
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+.jsonToggleBtn:hover {
+    background-color: #e0e0e0;
+}
+
+/* --- VÙNG SO SÁNH (DIFF VIEWER) --- */
+.diffContainer {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+    overflow: hidden; /* Để scroll bên trong nếu cần */
+}
+
+.diffColumn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.diffHeader {
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+    background-color: #f9f9f9;
+    border-bottom: 1px solid #eee;
+}
+
+.diffHeader.old { color: #d9534f; } /* Đỏ cho cái cũ */
+.diffHeader.new { color: #28a745; } /* Xanh cho cái mới */
+
+/* --- BẢNG SO SÁNH --- */
+.compareTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.compareTable th, .compareTable td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.fieldLabel {
+    font-weight: 600;
+    color: #555;
+    width: 30%;
+    background-color: #fafafa;
+}
+
+.fieldValue {
+    color: #333;
+    white-space: pre-wrap; /* Giữ xuống dòng */
+    word-break: break-word;
+}
+
+/* Highlight sự thay đổi */
+.changedRow {
+    background-color: #fffde7; /* Vàng nhạt */
+}
+
+.oldValue {
+    text-decoration: line-through;
+    color: #999;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.85em;
+}
+
+.newValue {
+    color: #28a745;
+    font-weight: 500;
+}
+
+/* --- JSON VIEWER (CŨ) --- */
+.jsonPre {
+    background-color: #2d2d2d;
+    color: #ccc;
+    padding: 15px;
+    border-radius: 0 0 8px 8px;
+    overflow: auto;
+    margin: 0;
+    max-height: 400px;
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+/* --- FOOTER ACTIONS --- */
+.modalActions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.modalActions button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btnCancel { background: #f1f3f5; color: #333; }
+.btnCancel:hover { background: #e9ecef; }
+
+.btnReject { background: #ffe3e3; color: #e03131; }
+.btnReject:hover { background: #ffc9c9; }
+
+.btnApprove { background: #ffba00; color: white; }
+.btnApprove:hover { background: #e6a800; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Quick reasons selection style */
+.quickReasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+    margin-top: 10px;
+}
+
+.quickReasonBtn {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quickReasonBtn:hover {
+    background-color: #ffba00;
+    border-color: #ffba00;
+    color: #1e293b;
+    transform: translateY(-1px);
+}
+
+.quickReasonBtnActive {
+    background-color: #ffba00;
+    border-color: #ffba00;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* Custom styles for textarea in Admin Modals */
+.textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    resize: vertical;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    margin-top: 10px;
+}
+
+.textarea:focus {
+    border-color: #ffba00;
+    box-shadow: 0 0 0 2px rgba(255, 186, 0, 0.12);
+}

@@ -1,0 +1,474 @@
+/* src/pages/UserProfile.module.css */
+
+.pageContainer {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 20px;
+}
+
+.breadcrumb {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+}
+.breadcrumb a {
+    color: #007bff;
+    text-decoration: none;
+}
+.breadcrumb span {
+    margin: 0 8px;
+}
+
+.pageTitle {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+}
+
+.mainLayout {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 30px;
+}
+
+/* --- Sidebar --- */
+.sidebarNav {
+    background: #fff;
+    border-radius: 12px;
+    border: 1.5px solid #e2e8f0;
+    padding: 15px;
+}
+.sidebarNav a {
+    display: block;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+.sidebarNav a.active {
+    background-color: #ffe8cc;
+    color: #e07700;
+    font-weight: bold;
+}
+.sidebarNav a:hover:not(.active) {
+    background-color: #f8f9fa;
+}
+
+/* --- Content Area --- */
+.contentArea {
+    background: #fff;
+    border-radius: 12px;
+    border: 1.5px solid #e2e8f0;
+    padding: 30px;
+}
+.contentTitle {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 2rem;
+}
+
+/* --- Form Styles --- */
+.inputGroup { margin-bottom: 1.5rem; }
+.label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+.input {
+    width: 100%;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    background-color: #f8f9fa;
+    font-size: 0.95rem;
+    transition: all 0.2s ease-in-out;
+    color: #333;
+}
+.input:focus {
+    outline: none;
+    border-color: #ff8800;
+    background-color: #ffffff;
+}
+.input[disabled] {
+    background: #e9ecef;
+    cursor: not-allowed;
+    border-color: #dee2e6;
+}
+.textarea { resize: vertical; min-height: 100px; }
+
+.avatarSection {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.avatarPreview {
+    width: 120px;
+    height: 120px;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 3px solid #eee;
+}
+.changeAvatarButton {
+    background-color: #fff;
+    color: #333;
+    border: 1.5px solid #ddd;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.changeAvatarButton:hover {
+    background-color: #f8f9fa;
+    border-color: #ccc;
+}
+
+.submitButton {
+    padding: 12px 30px;
+    background: #ff8800;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.submitButton:hover {
+    background-color: #e07700;
+}
+
+.formSection {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #eee;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mainLayout { grid-template-columns: 1fr; }
+    .sidebarNav { margin-bottom: 20px; }
+}
+
+/* --- PHONE FIELD EDIT --- */
+.phoneFieldWrapper {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.editPhoneButton {
+    padding: 10px 20px;
+    background-color: #ff8800;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+    height: 46px;
+    display: flex;
+    align-items: center;
+}
+
+.editPhoneButton:hover {
+    background-color: #e07700;
+}
+
+/* --- MODAL DIALOGS --- */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modalContent {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 28px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    max-width: 450px;
+    width: 90%;
+    animation: scaleUp 0.2s ease;
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modalTitle {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+    text-align: center;
+}
+
+.modalDescription {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancelBtn {
+    padding: 10px 20px;
+    background: #f1f3f5;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cancelBtn:hover {
+    background: #e9ecef;
+}
+
+.confirmBtn {
+    padding: 10px 20px;
+    background: #ff8800;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.confirmBtn:hover {
+    background: #e07700;
+}
+
+.confirmBtn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* Method select items */
+.methodList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.methodItem {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #f8f9fa;
+    text-align: left;
+}
+
+.methodItem:hover {
+    border-color: #ff8800;
+    background: #fffcf8;
+}
+
+.methodIcon {
+    font-size: 24px;
+    color: #ff8800;
+}
+
+.methodInfo h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: #333;
+    font-weight: bold;
+}
+
+.methodInfo p {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* --- DESTRUCTIVE ACCOUNT DELETION SECTION --- */
+.destructiveSection {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 2px dashed #f1f3f5;
+}
+
+.dangerBox {
+    border: 1.5px solid #f5c2c7;
+    background-color: #f8d7da33;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.dangerBoxTitle {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #dc3545;
+    margin: 0 0 10px;
+}
+
+.dangerBoxDesc {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.5;
+    margin: 0 0 15px;
+}
+
+.dangerButton {
+    padding: 10px 20px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.dangerButton:hover {
+    background-color: #c82333;
+}
+
+.restoreBox {
+    border: 1.5px solid #a3cfbb;
+    background-color: #d1e7dd33;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.restoreBoxTitle {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #0f5132;
+    margin: 0 0 10px;
+}
+
+.restoreBoxDesc {
+    font-size: 0.9rem;
+    color: #0f5132;
+    line-height: 1.5;
+    margin: 0 0 15px;
+}
+
+.restoreButton {
+    padding: 10px 20px;
+    background-color: #198754;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.restoreButton:hover {
+    background-color: #157347;
+}
+
+/* --- NEW FLUTTER-LIKE CUSTOM LAYOUT & DYNAMICS --- */
+.profileFormLayout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.avatarColumn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+    width: 160px;
+    padding-top: 10px;
+}
+
+.avatarWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.fieldsColumn {
+    flex-grow: 1;
+}
+
+.readOnlyTextWrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 16px;
+    background: #f1f3f5;
+    border-radius: 12px;
+    border: 1px dashed #ced4da;
+    min-height: 48px;
+    box-sizing: border-box;
+}
+
+.readOnlyText {
+    font-size: 1rem;
+    color: #333;
+    font-weight: 500;
+    flex-grow: 1;
+}
+
+/* Eye button for password view toggle */
+.passwordFieldWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.passwordInput {
+    padding-right: 48px !important;
+}
+
+.eyeButton {
+    position: absolute;
+    right: 15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 1.2rem;
+    transition: color 0.2s;
+}
+
+.eyeButton:hover {
+    color: #ff8800;
+}
+
+/* Custom styling for spoilerjs tag */
+spoiler-span {
+    cursor: pointer;
+}
+

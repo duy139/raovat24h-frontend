@@ -1,0 +1,121 @@
+/* ==================================
+   🌟 Search Results Page Style
+   ================================== */
+
+.searchPage {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    margin-bottom: 25px;
+    border-bottom: 2px solid #ffba00; /* Đường kẻ vàng nổi bật */
+    padding-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #222;
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+.controlsBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 10px 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.filterGroup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffba00;
+    font-weight: 500;
+}
+
+/* ==================================
+   Giao diện Lưới cho kết quả (GRID)
+   ================================== */
+
+.resultsGrid {
+    display: grid;
+    /* Hiển thị 5 cột trên màn hình lớn */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    gap: 20px;
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 1024px) {
+    .resultsGrid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .resultsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .resultsGrid {
+        grid-template-columns: 1fr; /* 1 cột trên điện thoại */
+    }
+}
+
+/* Trạng thái Rỗng */
+.noResults,
+.loadingState {
+    text-align: center;
+    padding: 40px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    color: #777;
+}
+
+/* Banner gợi ý */
+.suggestionBanner {
+    background-color: #fff9e6;
+    border: 1px solid #ffe399;
+    color: #856404;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.suggestionBanner strong {
+    color: #664d03;
+    font-weight: 700;
+}
+
+/* Gợi ý sản phẩm tương tự ở cuối trang */
+.suggestedSection {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px dashed #ddd;
+}
+
+.suggestedTitle {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 20px;
+}

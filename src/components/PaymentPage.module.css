@@ -1,0 +1,295 @@
+/* src/components/PaymentPage.module.css */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card { /* Dùng cho các màn hình đơn giản: loading, expired, processing, completed... */
+    background: white;
+    width: 90%;
+    max-width: 550px; /* Tăng nhẹ kích thước cho màn hình status */
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+
+/* --- LAYOUT 2 CỘT MỚI (Cho trạng thái pending) --- */
+.paymentLayout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 950px; /* Tăng kích thước layout để chứa được cả form thẻ */
+    width: 100%;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* CỘT TRÁI: CHI TIẾT VÀ CHỌN PHƯƠNG THỨC */
+.detailsColumn {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CỘT PHẢI: HÓA ĐƠN VÀ QR */
+.invoiceColumn {
+    background-color: #f8f9fa;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.invoiceTitle { 
+    margin-top: 0; 
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    width: 100%;
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 25px;
+}
+.cardPaymentNotice {
+    text-align: center;
+    padding: 50px 20px;
+    color: #007bff;
+    background-color: #eaf5ff;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+.cardPaymentNotice p {
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+/* --- Các thành phần bên trong --- */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+.header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+.subtitle { color: #666; }
+
+.countdown {
+    font-weight: bold;
+    /* Dùng màu vàng cam đậm cho cảnh báo */
+    color: #e6a800; 
+    background-color: #fff3cd;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin: 20px 0;
+}
+.countdown .expiring {
+    color: #dc3545; /* Đổi màu đỏ khi còn ít thời gian */
+}
+
+/* BỘ CHỌN PHƯƠNG THỨC */
+.methodSelector {
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 20px 0;
+    width: 100%;
+}
+.methodSelector button {
+    flex: 1;
+    padding: 15px;
+    background: #f8f9fa;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+.methodSelector button:hover {
+    background: #f1f1f1;
+}
+.methodSelector button.activeMethod {
+    background: #fff;
+    font-weight: bold;
+    color: #007bff; /* Màu xanh dương hiện đại cho active */
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.1);
+}
+
+/* FORM THẺ */
+.cardForm { 
+    margin-top: 20px; 
+    width: 100%;
+}
+.cardFormRow { 
+    display: flex; 
+    gap: 15px; 
+    margin-top: 15px;
+}
+.inputGroup { 
+    margin-bottom: 15px; 
+    text-align: left; 
+    flex: 1; /* Quan trọng cho layout ngang */
+}
+.inputGroup label { 
+    font-size: 0.9rem; 
+    font-weight: 500; 
+    margin-bottom: 5px; 
+    display: block; 
+    color: #555;
+}
+.inputGroup input { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid #ccc; 
+    border-radius: 8px; 
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+/* CHI TIẾT ĐƠN HÀNG (Invoice) */
+.detailsSection {
+    /* Đã di chuyển lên trên */
+    padding: 0;
+    border-top: none;
+    width: 100%;
+}
+.detailItem, .detailItemAmount { 
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 12px; 
+    font-size: 1rem;
+}
+.detailItemAmount { 
+    font-size: 1.4rem; 
+    border-top: 1px dashed #ccc; 
+    padding-top: 15px; 
+    margin-top: 10px;
+}
+.amount { 
+    color: #dc3545; /* Màu đỏ nổi bật cho số tiền */
+    font-weight: bold; 
+}
+.detailItem span, .detailItemAmount span {
+    color: #6c757d;
+}
+
+.actions { 
+    display: flex; 
+    gap: 15px; 
+    margin-top: 30px; 
+    width: 100%;
+}
+.actionButton { 
+    background: #ffba00; /* Màu xanh dương cho action chính */
+    color: white; 
+    padding: 12px 20px; 
+    border: none; 
+    border-radius: 8px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    flex: 1; 
+    transition: background-color 0.2s;
+}
+.actionButton:hover {
+    background-color: #e6a800;
+}
+.cancelButton { 
+    background: #6c757d; 
+    color: white; 
+    padding: 12px 20px; 
+    border: none; 
+    border-radius: 8px; 
+    font-weight: bold; 
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.cancelButton:hover {
+    background-color: #5a6268;
+}
+
+/* QR Code & Logo */
+.qrCodeWrapper {
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+.qrNote {
+    color: #6c757d;
+    font-size: 0.95rem;
+    text-align: center;
+}
+.appLogo {
+    max-width: 180px; /* Kích thước tối đa cho logo */
+    height: auto;
+    margin-bottom: 15px; 
+    margin-top: 15px;
+}
+
+/* MÀN HÌNH SUCCESS/RECEIPT */
+.receipt {
+    border-top: 1px dashed #ccc;
+    border-bottom: 1px dashed #ccc;
+    padding: 20px 0;
+    margin: 20px auto;
+    text-align: left;
+    max-width: 350px;
+    width: 100%;
+}
+.receipt .detailItem {
+    margin-bottom: 8px;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .paymentLayout { 
+        grid-template-columns: 1fr; 
+    }
+    .invoiceColumn { 
+        order: -1; /* Đẩy cột hóa đơn/QR lên đầu trên mobile */ 
+        padding: 30px; 
+    }
+    .detailsColumn { 
+        padding: 30px; 
+    }
+    .cardFormRow {
+        flex-direction: column;
+        gap: 0;
+    }
+    .inputGroup {
+        margin-bottom: 10px;
+    }
+    .actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

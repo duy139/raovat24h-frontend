@@ -1,0 +1,1537 @@
+/* src/components/Chat/Chat.module.css */
+/* --- Layout chính của trang Chat --- */
+.chatPageContainer {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.welcomeScreen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    background-color: #f4f4f4;
+    color: #888;
+}
+
+/* --- Cột Trái: ChatList (Sidebar) --- */
+.chatListContainer {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    border-right: 1px solid #e0e0e0;
+    transition: transform 0.3s ease-in-out;
+    border-radius: 12px 0 0 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.chatListHeader {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    background-color: #fff;
+    border-radius: 12px 0 0 0;
+}
+
+.chatListHeader h2 {
+    margin: 0;
+}
+
+.closeSidebarButton {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #888;
+    display: none;
+}
+
+.chatList {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.chatItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: black;
+    background-color: #ffffff;
+    border-radius: 16px;
+    margin: 10px 12px;
+    position: relative;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s ease;
+}
+
+.chatItem:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    background-color: #fafafa;
+}
+
+.chatItem.active {
+    background-color: #fffbeb;
+    border-color: #ffeeb3;
+    box-shadow: 0 4px 12px rgba(255, 186, 0, 0.08);
+}
+
+.avatarStack {
+    position: relative;
+    /* Container để các con định vị tuyệt đối */
+    width: 55px;
+    /* Chiều rộng bằng avatar lớn hơn một chút */
+    height: 55px;
+    /* Chiều cao bằng avatar lớn hơn một chút */
+    flex-shrink: 0;
+    /* Không cho phép co lại */
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 2px solid #fff;
+    /* Viền trắng để tách biệt */
+    z-index: 10;
+    /* Đảm bảo avatar nằm dưới */
+}
+
+.productCover {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 4px;
+    /* Bo góc nhẹ cho ảnh sản phẩm */
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    /* border: 2px solid #fff; Viền trắng */
+    z-index: 20;
+    /* Đảm bảo ảnh sản phẩm nằm trên avatar */
+    transform: translate(5px, 5px);
+    /* Dịch chuyển chéo xuống phải */
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    /* Thêm bóng để nổi bật */
+}
+
+.chatItemTimestamp {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 0.75rem;
+    color: #999;
+}
+
+.chatInfo {
+    overflow: hidden;
+}
+
+.chatName {
+    margin: 0;
+    font-weight: bold;
+}
+
+.lastMessage {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- Cột Phải: ChatWindow --- */
+.chatWindowContainer {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    background-color: #f4f4f4;
+    border-radius: 0 12px 12px 0;
+}
+
+.chatWindowHeader {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 0 12px 0 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Style cho controls bên trái Header */
+.headerLeftControls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Style cho nút toggle sidebar */
+.sidebarToggleButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #555;
+    display: none;
+}
+
+.headerUserInfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #1a202c;
+}
+
+.headerUserInfo:hover {
+    text-decoration: none;
+    color: #1a202c;
+}
+
+.headerUserInfo h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1a202c;
+}
+
+.headerUserInfo img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.moreButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #888;
+}
+
+/* --- STYLE CHO CARD SẢN PHẨM --- */
+.productCard {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+
+    background-color: #fff;
+    border-radius: 0 0 12px 12px;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0;
+    position: relative;
+    z-index: 1;
+    color: black;
+    /* Màu chữ mặc định */
+    transition: all 0.2s;
+    /* Thêm transition cho đẹp */
+}
+
+.productCard:hover {
+    text-decoration: none;
+}
+
+.productCard img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.productCardInfo {
+    flex-grow: 1;
+    /* Cho phép info chiếm hết không gian */
+}
+
+.productName {
+    margin: 0 0 5px 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.priceAndStatus {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* Khoảng cách giữa giá và thông báo */
+    flex-wrap: wrap;
+    /* Cho phép xuống dòng nếu cần */
+}
+
+/* Giá sản phẩm - màu đỏ mặc định */
+.productPrice {
+    color: #d0021b;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* Text trạng thái - màu ẩn mặc định */
+.productStatusText {
+    font-size: 0.85rem;
+    color: #888;
+    margin: 0;
+    font-weight: normal;
+}
+
+
+/* --- STYLE KHI SẢN PHẨM KHÔNG CÒN ACTIVE --- */
+.productCardInactive {
+    /* Làm xám toàn bộ card */
+    filter: grayscale(100%);
+    opacity: 0.7;
+    pointer-events: all;
+    /* Vẫn cho phép click vào */
+}
+
+.productCardInactive .productName,
+.productCardInactive .productPrice {
+    /* Đổi màu chữ của tên và giá thành màu xám đậm (gần như đen) */
+    color: #444 !important;
+    font-weight: 500;
+}
+
+.productCardInactive .productPrice {
+    font-weight: bold;
+    /* Giữ đậm cho giá */
+}
+
+.productCardInactive .productStatusText {
+    /* Đổi màu chữ của cảnh báo thành màu đen/xám đậm */
+    color: #444;
+    font-weight: bold;
+    /* Cho chữ cảnh báo đậm lên */
+}
+
+.productCardInactive:hover {
+    text-decoration: none;
+}
+
+.productCardInfo strong {
+    color: #d0021b;
+}
+
+.messagesContainer {
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    background-color: #f4f4f4;
+}
+
+.messageWrapper {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    max-width: 70%;
+}
+
+.messageBubble {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    word-wrap: break-word;
+}
+
+.timestamp {
+    font-size: 0.7rem;
+    color: #888;
+    margin-top: 4px;
+    padding: 0 4px;
+}
+
+/* Tin nhắn gửi đi - Vàng đen */
+.sent {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.sent .messageBubble {
+    background-color: #ffba00;
+    color: #111111;
+    border-radius: 18px 18px 4px 18px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(255, 186, 0, 0.15);
+}
+
+/* Tin nhắn nhận được - Xám */
+.received {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.received .messageBubble {
+    background-color: #e2e8f0;
+    color: #1a202c;
+    border-radius: 18px 18px 18px 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.newMessageButton {
+    position: absolute;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffba00;
+    color: #111;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(255, 186, 0, 0.3);
+    font-weight: 600;
+    font-size: 0.85rem;
+    z-index: 10;
+}
+
+.inputForm {
+    display: flex;
+    padding: 12px 16px;
+    border-top: 1px solid #e2e8f0;
+    background-color: #fff;
+    align-items: center;
+    gap: 12px;
+}
+
+.inputForm input[type="text"] {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 24px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    outline: none;
+    font-size: 0.95rem;
+    color: #1e293b;
+    transition: all 0.2s ease;
+}
+
+.inputForm input[type="text"]:focus {
+    border-color: #ffba00;
+    background-color: #fff;
+    box-shadow: 0 0 0 2px rgba(255, 186, 0, 0.15);
+}
+
+.inputForm button[type="submit"] {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background-color: #ffba00;
+    color: #111;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(255, 186, 0, 0.25);
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.inputForm button[type="submit"]:hover {
+    background-color: #e0a800;
+    transform: scale(1.04);
+}
+
+.inputForm button[type="submit"]:active {
+    transform: scale(0.96);
+}
+
+.sidebarOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+}
+
+
+
+/* Khi sidebar mở, làm "màn che" hiện ra */
+.sidebarOpen .sidebarOverlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (max-width: 800px) {
+    .chatPageContainer {
+        grid-template-columns: 1fr;
+    }
+
+    .chatListContainer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 300px;
+        height: 100vh;
+        z-index: 1001;
+        transition: transform 0.3s ease-in-out;
+        transform: translateX(-100%);
+        box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 0;
+        /* Loại bỏ bo góc khi ở chế độ mobile fixed */
+    }
+
+    /* Bo góc cho header mobile */
+    .chatListHeader {
+        border-radius: 0;
+    }
+
+    /* Khi có class .sidebarOpen, trượt sidebar vào */
+    .sidebarOpen .chatListContainer {
+        transform: translateX(0);
+    }
+
+    /* Hiện nút "X" trên mobile */
+    .closeSidebarButton {
+        display: block;
+    }
+
+    /* Khi đang chat trên mobile, ẩn welcome screen đi */
+    .chatActive .welcomeScreen {
+        display: none;
+    }
+
+    /* Hiện nút hamburger trên mobile */
+    .sidebarToggleButton {
+        display: block;
+    }
+}
+
+
+
+/* --- STYLE MỚI CHO ẢNH TRONG CHAT --- */
+.chatImage {
+    max-width: 250px;
+    max-height: 250px;
+    border-radius: 15px;
+    object-fit: cover;
+    cursor: pointer;
+    /* Sau này có thể làm lightbox khi click */
+}
+
+/* --- NÂNG CẤP FORM NHẬP LIỆU --- */
+.inputForm {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    align-items: center;
+    /* Căn giữa các item */
+    gap: 10px;
+    /* Thêm khoảng cách */
+}
+
+.inputForm input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.inputForm button {
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+}
+
+/* Nút icon mới */
+.inputForm .iconButton {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #555;
+    padding: 5px;
+    cursor: pointer;
+}
+
+
+
+/* --- STYLE MỚI CHO TRẠNG THÁI LOADING VÀ KÉO THẢ --- */
+
+/* Lớp phủ cho Kéo Thả */
+.dragDropOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    /* Màu xanh dương trong suốt */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 10px;
+    border: 3px dashed white;
+    z-index: 100;
+}
+
+.inputForm.isDragging {
+    /* Đảm bảo form có position relative để overlay hoạt động */
+    position: relative;
+}
+
+/* Hiệu ứng loading cho ảnh đang gửi */
+.imageLoadingOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+    /* Kích hoạt vòng xoay */
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Trạng thái đã gửi */
+.timestamp {
+    /* ... (style cũ) ... */
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 4px;
+}
+
+.sent .timestamp {
+    text-align: right;
+}
+
+/* ===== DROPDOWN MENU & UNREAD BADGE CHO CHAT ===== */
+
+.titleWithMenu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.headerMenuWrapper {
+    position: relative;
+}
+
+.headerMenuBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: #666;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.headerMenuBtn:hover {
+    background-color: #f0f0f0;
+}
+
+.headerDropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 8px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    z-index: 1002;
+    min-width: 160px;
+    overflow: hidden;
+}
+
+.headerDropdown button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 15px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 0.9rem;
+    color: #333;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.headerDropdown button:hover {
+    background-color: #f5f5f5;
+}
+
+.itemMenuWrapper {
+    position: absolute;
+    right: 15px;
+    bottom: 12px;
+    opacity: 0;
+    /* Menu ẩn mặc định và hiện khi hover chatItem */
+    transition: opacity 0.2s;
+    z-index: 50;
+}
+
+.chatItem:hover .itemMenuWrapper {
+    opacity: 1;
+}
+
+.itemMenuBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #888;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.itemMenuBtn:hover {
+    background-color: #f0f0f0;
+}
+
+.itemDropdown {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    margin-bottom: 5px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    z-index: 1002;
+    min-width: 150px;
+    overflow: hidden;
+}
+
+.itemDropdown button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 0.85rem;
+    color: #444;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.itemDropdown button:hover {
+    background-color: #f5f5f5;
+}
+
+/* Unread Badge */
+.chatItem.unread .lastMessage {
+    font-weight: 700;
+    color: #111;
+}
+
+.itemMeta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.unreadBadge {
+    width: 10px;
+    height: 10px;
+    background-color: #ff3b30;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.emptyList {
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* ===== STYLE CHO CHAT WINDOW DROPDOWN & DEAL BUTTON ===== */
+
+.headerRightMenu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dealBtn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.dealBtn:hover {
+    background-color: #218838;
+}
+
+.dealBtn:active {
+    transform: scale(0.97);
+}
+
+.dealBtn.dealConfirmed {
+    background-color: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.moreMenuWrapper {
+    position: relative;
+}
+
+.headerDropdownMenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    z-index: 1002;
+    min-width: 180px;
+    overflow: hidden;
+}
+
+.headerDropdownMenu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 15px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 0.9rem;
+    color: #333;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.headerDropdownMenu button:hover {
+    background-color: #f5f5f5;
+}
+
+/* Modals styles */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(4px);
+}
+
+.modalContent {
+    background-color: #ffffff;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modalHeader {
+    padding: 15px 20px;
+    border-bottom: 1px solid #edf2f7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modalHeader h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #1a202c;
+}
+
+/* --- Client-side System Prompt Message --- */
+.systemPromptContainer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 15px 0;
+}
+
+.systemPromptBubble {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: #fffdf5;
+    border: 1px solid #ffeeba;
+    padding: 14px 16px;
+    border-radius: 12px;
+    max-width: 85%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.promptInfoIcon {
+    color: #ffba00;
+    font-size: 1.25rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.promptContent {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.promptContent p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #5c4300;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.promptConfirmBtn {
+    background-color: #ffba00;
+    color: #000;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: all 0.2s;
+}
+
+.promptConfirmBtn:hover {
+    background-color: #e0a800;
+}
+
+.closeModalBtn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #a0aec0;
+    cursor: pointer;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.closeModalBtn:hover {
+    color: #4a5568;
+}
+
+.modalBody {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.modalBody label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.quickReasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.quickReasonBtn {
+    background-color: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quickReasonBtn:hover {
+    background-color: #edf2f7;
+    border-color: #cbd5e0;
+}
+
+.quickReasonBtn.quickReasonActive {
+    background-color: #ebf8ff;
+    border-color: #3182ce;
+    color: #2b6cb0;
+}
+
+.modalTextarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    outline: none;
+    resize: vertical;
+    font-size: 0.9rem;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.modalTextarea:focus {
+    border-color: #3182ce;
+    box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.15);
+}
+
+.fileInputWrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.fileInputLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #edf2f7;
+    border: 1px solid #cbd5e0;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: #4a5568;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.fileInputLabel:hover {
+    background-color: #e2e8f0;
+}
+
+.fileInput {
+    display: none;
+}
+
+.imagePreviewWrapper {
+    position: relative;
+    width: 50px;
+    height: 50px;
+}
+
+.imagePreview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #cbd5e0;
+}
+
+.removeImageBtn {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #e53e3e;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    font-size: 0.6rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.modalFooter {
+    padding: 15px 20px;
+    border-top: 1px solid #edf2f7;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.infoTooltipContainer {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: auto;
+    position: relative;
+    cursor: pointer;
+}
+
+.infoIcon {
+    color: #a0aec0;
+}
+
+.tooltipText {
+    visibility: hidden;
+    width: 220px;
+    background-color: #2d3748;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px;
+    position: absolute;
+    z-index: 100;
+    bottom: 125%;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 0.75rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.infoTooltipContainer:hover .tooltipText {
+    visibility: visible;
+    opacity: 1;
+}
+
+.btnCancel {
+    background-color: #edf2f7;
+    color: #4a5568;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btnCancel:hover {
+    background-color: #e2e8f0;
+}
+
+.btnSubmit {
+    background-color: #e53e3e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btnSubmit:hover {
+    background-color: #c53030;
+}
+
+/* --- LAYOUT CHAT 3 CỘT MESSENGER --- */
+.chatWindowOuterWrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+@media (min-width: 992px) {
+    .chatWindowOuterWrapper {
+        grid-template-columns: 1fr auto;
+    }
+}
+
+.chatWindowContainer {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    height: 100%;
+    overflow: hidden;
+    background-color: #ffffff;
+    /* Đổi sang nền trắng sạch sẽ */
+    position: relative;
+}
+
+/* Sidebar bên phải hiển thị thông tin cuộc trò chuyện */
+.chatRightSidebar {
+    width: 320px;
+    background-color: #ffffff;
+    border-left: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    padding: 24px 16px;
+    animation: slideInRight 0.25s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.sidebarSectionUser {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.sidebarLargeAvatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+    border: 3px solid #fef08a;
+    /* Viền vàng nhạt nhẹ */
+    box-shadow: 0 4px 12px rgba(254, 240, 138, 0.3);
+}
+
+.sidebarUserName {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.sidebarUserStatus {
+    font-size: 0.85rem;
+    color: #22c55e;
+    margin: 4px 0 16px 0;
+    font-weight: 500;
+}
+
+.sidebarUserActions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.sidebarActionBtn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #334155;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.sidebarActionBtn:hover {
+    background-color: #fffbeb;
+    border-color: #fde047;
+    color: #854d0e;
+    text-decoration: none;
+}
+
+.sidebarActionBtn.danger {
+    color: #ef4444;
+}
+
+.sidebarActionBtn.danger:hover {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+.sidebarDivider {
+    height: 1px;
+    background-color: #f1f5f9;
+    margin: 16px 0;
+}
+
+.sidebarSectionMedia {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebarSectionTitle {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 12px 0;
+}
+
+.noMediaText {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-style: italic;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.mediaGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.mediaGridItem {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.mediaGridItem:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- TÌM KIẾM TIN NHẮN & PHÒNG CHAT --- */
+.chatListSearchWrapper {
+    padding: 12px 16px;
+    background-color: #ffffff;
+}
+
+.chatListSearchInput {
+    display: flex;
+    align-items: center;
+    background-color: #f1f5f9;
+    border-radius: 20px;
+    padding: 8px 16px;
+    gap: 8px;
+}
+
+.chatListSearchInput input {
+    border: none;
+    background: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+    color: #1e293b;
+}
+
+.searchIcon {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.messageSearchContainer {
+    padding: 10px 16px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.messageSearchInputWrapper {
+    display: flex;
+    align-items: center;
+    background-color: #f1f5f9;
+    border-radius: 20px;
+    padding: 8px 16px;
+    gap: 8px;
+    position: relative;
+}
+
+.messageSearchInput {
+    border: none;
+    background: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+    color: #1e293b;
+}
+
+.clearSearchBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #94a3b8;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Nút icon trên Header */
+.headerIconButton {
+    background: none;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #64748b;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+}
+
+.headerIconButton:hover {
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+.activeHeaderBtn {
+    background-color: #fef9c3 !important;
+    color: #ca8a04 !important;
+}
+
+/* --- TIN NHẮN HỆ THỐNG --- */
+.systemMessageContainer {
+    display: flex;
+    justify-content: center;
+    margin: 16px 0;
+    width: 100%;
+}
+
+.systemMessageText {
+    background-color: #f8fafc;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    font-size: 0.85rem;
+    padding: 6px 16px;
+    border-radius: 16px;
+    font-style: italic;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+/* Đổi màu nền của tin nhắn Container sang trắng tinh khôi */
+.messagesContainer {
+    background-color: #ffffff !important;
+}
+
+/* --- TABS LỌC TẤT CẢ / CHƯA ĐỌC CỦA CHATLIST --- */
+.chatListTabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 16px 12px 16px;
+    background-color: #ffffff;
+}
+
+.chatListTabBtn {
+    padding: 6px 12px;
+    border-radius: 16px;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: #f1f5f9;
+    color: #64748b;
+    transition: all 0.2s ease;
+}
+
+.chatListTabBtn:hover {
+    background-color: #e2e8f0;
+}
+
+.chatListTabBtn.activeTab {
+    background-color: #fef08a;
+    /* Vàng nhạt */
+    color: #854d0e;
+    /* Vàng đậm chuyên nghiệp */
+}
+
+/* --- NÚT TOGGLE RIGHT SIDEBAR DẠNG MŨI TÊN --- */
+.toggleRightSidebarBtn {
+    background: transparent;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #64748b;
+    font-size: 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.toggleRightSidebarBtn:hover {
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Nút tìm kiếm đang active trong sidebar */
+.activeSidebarBtn {
+    background-color: #fef9c3 !important;
+    border-color: #fde047 !important;
+    color: #ca8a04 !important;
+}

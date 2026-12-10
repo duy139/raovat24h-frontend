@@ -1,0 +1,763 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 320px 1fr; /* Sidebar cố định 320px */
+    gap: 30px;
+}
+
+/* --- SIDEBAR (Thông tin cá nhân) --- */
+.sidebar {
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+}
+
+.profileCard {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+}
+
+/* Ảnh bìa giả lập */
+.coverPhoto {
+    height: 120px;
+    background: linear-gradient(135deg, #ffba00, #ff8800); /* Gradient vàng cam */
+    position: relative;
+}
+
+.avatarWrapper {
+    margin-top: -60px; /* Đẩy avatar lên đè vào cover */
+    position: relative;
+    display: inline-block;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    background-color: #f0f0f0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Huy hiệu VIP */
+.vipBadge {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background-color: #ffba00;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 20px;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.infoSection {
+    padding: 15px 20px 25px;
+}
+
+.displayName {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 10px 0 5px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.vipIconLarge {
+    color: #ffba00;
+    font-size: 1.2rem;
+}
+
+.rating {
+    color: #ffba00;
+    font-weight: 600;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.actionButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.actionButtonPrimary, .actionButtonSecondary {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    border: none;
+    text-decoration: none; /* Cho thẻ Link */
+}
+
+.actionButtonPrimary {
+    background-color: #ffba00;
+    color: white;
+    box-shadow: 0 2px 6px rgba(255, 186, 0, 0.3);
+}
+.actionButtonPrimary:hover {
+    background-color: #e0a800;
+    transform: translateY(-1px);
+}
+
+.actionButtonSecondary {
+    background-color: #f8f9fa;
+    color: #333;
+    border: 1px solid #ddd;
+}
+.actionButtonSecondary:hover {
+    background-color: #eee;
+    border-color: #ccc;
+}
+
+.divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 0 20px;
+}
+
+.extraInfo {
+    list-style: none;
+    padding: 20px;
+    margin: 0;
+    text-align: left;
+}
+
+.extraInfo li {
+    margin-bottom: 12px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+}
+
+.extraInfo li svg {
+    color: #888;
+    width: 18px;
+    text-align: center;
+}
+
+/* --- MAIN CONTENT (Danh sách tin) --- */
+.mainContent {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    min-height: 500px;
+}
+
+.tabNav {
+    display: flex;
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 25px;
+}
+
+.tabNav button {
+    padding: 15px 25px;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+}
+
+.tabNav button:hover {
+    color: #ffba00;
+}
+
+.tabActive {
+    color: #ffba00 !important;
+    font-weight: 700 !important;
+}
+
+.tabActive::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #ffba00;
+    border-radius: 3px 3px 0 0;
+}
+
+.postGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.emptyState {
+    text-align: center;
+    padding: 60px 20px;
+    color: #888;
+}
+
+.postNowButton {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 25px;
+    background-color: #ffba00;
+    color: white;
+    border-radius: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        position: static;
+    }
+    .profileCard {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* ===== REVIEWS SECTION ===== */
+.reviewsSection {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: left;
+}
+
+.reviewsSummary {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: #f8fafc;
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.avgRatingBig {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #ffba00;
+    line-height: 1;
+}
+
+.avgRatingDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.avgRatingStars {
+    font-size: 1.25rem;
+    color: #ffba00;
+}
+
+.avgRatingText {
+    font-size: 0.9rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Review Form */
+.reviewForm {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.reviewForm h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+}
+
+.starRatingInput {
+    display: flex;
+    gap: 8px;
+    font-size: 1.6rem;
+    color: #e2e8f0;
+}
+
+.starInput {
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.starInputActive {
+    color: #ffba00;
+}
+
+.reviewTextarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    outline: none;
+    resize: vertical;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.reviewTextarea:focus {
+    border-color: #ffba00;
+    box-shadow: 0 0 0 2px rgba(255, 186, 0, 0.12);
+}
+
+.fileInputWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fileInputLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    width: fit-content;
+    transition: background 0.2s;
+    border: 1px solid #e2e8f0;
+}
+
+.fileInputLabel:hover {
+    background: #e2e8f0;
+}
+
+.fileInput {
+    display: none;
+}
+
+.imagePreviewWrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    margin-top: 5px;
+}
+
+.imagePreview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.removeImageBtn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(15, 23, 42, 0.7);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 10px;
+    padding: 0;
+    transition: background 0.2s;
+}
+
+.removeImageBtn:hover {
+    background: rgba(15, 23, 42, 0.9);
+}
+
+.submitBtn {
+    background: #ffba00;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    align-self: flex-end;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(255, 186, 0, 0.2);
+}
+
+.submitBtn:hover {
+    background: #e0a800;
+}
+
+.submitBtn:disabled {
+    background: #cbd5e1;
+    color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Reviews List */
+.reviewList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.reviewCard {
+    display: flex;
+    gap: 15px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+}
+
+.reviewAuthorAvatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #f1f5f9;
+}
+
+.reviewContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.reviewHeaderInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.reviewAuthorName {
+    font-weight: 600;
+    color: #1e293b;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.reviewAuthorName:hover {
+    color: #ffba00;
+}
+
+.reviewDate {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.reviewStars {
+    font-size: 0.95rem;
+    color: #ffba00;
+    text-align: left;
+}
+
+.reviewComment {
+    font-size: 0.95rem;
+    color: #334155;
+    margin: 4px 0 0;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.attachedImage {
+    margin-top: 8px;
+    max-width: 180px;
+    max-height: 180px;
+    border-radius: 6px;
+    cursor: zoom-in;
+    object-fit: cover;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s ease;
+    align-self: flex-start;
+}
+
+.attachedImage:hover {
+    transform: scale(1.02);
+}
+
+/* Report Modal Overlay & Card */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.quickReasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    margin-top: 5px;
+}
+
+.quickReasonBtn {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quickReasonBtn:hover {
+    background-color: #ffba00;
+    border-color: #ffba00;
+    color: #1e293b;
+    transform: translateY(-1px);
+}
+
+.modalContent {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: scaleUp 0.15s ease-out;
+}
+
+.modalHeader {
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modalHeader h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.closeModalBtn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: #64748b;
+    padding: 0;
+    line-height: 1;
+}
+
+.modalBody {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+}
+
+.modalBody label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: -5px;
+}
+
+.modalFooter {
+    padding: 12px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btnCancel {
+    background: #f1f5f9;
+    color: #475569;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btnCancel:hover {
+    background: #e2e8f0;
+}
+
+.btnConfirm {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btnConfirm:hover {
+    background: #b91c1c;
+}
+
+.btnConfirm:disabled {
+    background: #fca5a5;
+    color: #fee2e2;
+    cursor: not-allowed;
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0.96);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Tooltip styling for User Report Modal */
+.modalTitleWithInfo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.infoTooltipContainer {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.infoIcon {
+    color: #f59e0b; /* Amber/Warning color */
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.infoIcon:hover {
+    color: #d97706;
+}
+
+.tooltipText {
+    visibility: hidden;
+    width: 250px;
+    background-color: #1e293b;
+    color: #fff;
+    text-align: left;
+    border-radius: 6px;
+    padding: 10px 12px;
+    position: absolute;
+    z-index: 10000;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    font-weight: normal;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    pointer-events: none;
+}
+
+/* Tooltip arrow */
+.tooltipText::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #1e293b transparent transparent transparent;
+}
+
+.infoTooltipContainer:hover .tooltipText,
+.infoTooltipContainer:active .tooltipText {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Warning Alert */
+.warningAlert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #fffbeb;
+    border: 1px solid #fef3c7;
+    color: #b45309;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.warningIcon {
+    color: #f59e0b;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}

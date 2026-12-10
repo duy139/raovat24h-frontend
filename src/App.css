@@ -1,0 +1,408 @@
+.default-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.default-layout main {
+  flex: 1;
+}
+
+.chat-layout {
+  display: grid;
+  grid-template-rows: auto 1fr; /* Header tự co, phần còn lại chiếm hết */
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* =========================================================================
+   📱 APP MOBILE NOTIFICATION TOAST & DIALOG STYLES
+   ========================================================================= */
+.mobile-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(255, 186, 0, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border-radius: 16px;
+  padding: 16px 20px;
+  max-width: 340px;
+  z-index: 9999;
+  cursor: pointer;
+  animation: slideInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-toast:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(255, 186, 0, 0.2);
+  border-color: rgba(255, 186, 0, 0.7);
+}
+
+.mobile-toast-logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.mobile-toast-body {
+  flex: 1;
+}
+
+.mobile-toast-title {
+  font-weight: 700;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.mobile-toast-desc {
+  color: #555;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.mobile-toast-close {
+  background: none;
+  border: none;
+  color: #bbb;
+  cursor: pointer;
+  padding: 4px;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, color 0.2s;
+  align-self: flex-start;
+  margin-top: -4px;
+  margin-right: -8px;
+}
+
+.mobile-toast-close:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #333;
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(120px) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Download Modal */
+.mobile-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.mobile-modal-card {
+  background: white;
+  border-radius: 24px;
+  padding: 30px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  position: relative;
+  animation: modalScaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modalScaleUp {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.mobile-modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #f1f3f5;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #495057;
+  font-size: 14px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.mobile-modal-close-btn:hover {
+  background-color: #e9ecef;
+  transform: rotate(90deg);
+}
+
+.mobile-modal-logo-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 16px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.mobile-modal-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
+.mobile-modal-desc {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.qr-container {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  padding: 16px;
+  border-radius: 16px;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.qr-caption {
+  font-size: 0.8rem;
+  color: #777;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.download-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.google-play-btn,
+.app-store-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #000000;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  text-decoration: none;
+}
+
+.google-play-btn:hover,
+.app-store-btn:hover {
+  background: #222222;
+  transform: translateY(-2px);
+}
+
+.google-play-btn:active,
+.app-store-btn:active {
+  transform: translateY(0);
+}
+
+.google-play-btn svg,
+.app-store-btn svg {
+  font-size: 1.35rem;
+}
+
+.modal-footer-text {
+  font-size: 0.8rem;
+  color: #999;
+  margin-top: 16px;
+}
+
+/* =========================================================================
+   🔨 BAN ACCOUNT NOTIFICATION DIALOG (FLUTTER STYLE)
+   ========================================================================= */
+.ban-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ban-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px 24px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  position: relative;
+  box-sizing: border-box;
+  animation: modalScaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.ban-icon-container {
+  background-color: rgba(220, 53, 69, 0.1);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.ban-icon {
+  color: #dc3545;
+  font-size: 32px;
+}
+
+.ban-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #dc3545;
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-family: 'Inter', sans-serif;
+}
+
+.ban-detail-box {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #dee2e6;
+  text-align: left;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.ban-detail-box p {
+  margin: 4px 0;
+  font-size: 0.85rem;
+  color: #333;
+  line-height: 1.5;
+  font-family: 'Inter', sans-serif;
+}
+
+.ban-detail-box p strong {
+  color: #555;
+}
+
+.ban-reason strong {
+  color: #dc3545 !important;
+}
+
+.ban-reason {
+  color: #dc3545 !important;
+}
+
+.ban-desc {
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.5;
+  text-align: justify;
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-family: 'Inter', sans-serif;
+}
+
+.ban-support-box {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: rgba(0, 123, 255, 0.05);
+  border: 1px solid rgba(0, 123, 255, 0.2);
+  border-radius: 12px;
+  text-align: left;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.ban-support-box p {
+  margin: 4px 0;
+  font-size: 0.85rem;
+  color: #007bff;
+  font-family: 'Inter', sans-serif;
+}
+
+.ban-support-email, .ban-support-subject {
+  user-select: all; /* Cho phép bôi đen dễ dàng */
+  font-weight: 700;
+}
+
+.ban-footer-note {
+  font-size: 0.8rem;
+  color: #777;
+  font-style: italic;
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-family: 'Inter', sans-serif;
+}
+
+.ban-submit-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #dc3545;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ban-submit-btn:hover {
+  background-color: #bd2130;
+  transform: translateY(-1px);
+}
+
+.ban-submit-btn:active {
+  transform: translateY(1px);
+}
+

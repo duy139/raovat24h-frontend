@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Điều Khoản Sử Dụng - RaoVat24H</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            word-wrap: break-word;
+        }
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 30px 24px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            border-right: 1px solid rgba(0, 0, 0, 0.08);
+            background-color: rgba(244, 246, 249, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .logo-container img {
+            max-width: 180px;
+            height: auto;
+            object-fit: contain;
+        }
+        .sidebar-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #666;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+        }
+        .menu-item {
+            margin-bottom: 4px;
+        }
+        .menu-link {
+            display: block;
+            padding: 10px 12px;
+            color: #444;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .menu-link:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+            color: #000;
+            padding-left: 16px;
+        }
+        .wrapper {
+            background-color: #fff;
+            padding: 40px 50px 60px 50px;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.02);
+            text-align: justify;
+        }
+        .anchor-section {
+            scroll-margin-top: 30px;
+        }
+        h1 {
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #000;
+            letter-spacing: 0.5px;
+        }
+        .sub-title {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 16px; 
+            margin-top: 0;
+            color: #444;
+        }
+        h2 {
+            text-transform: uppercase;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 35px;
+            margin-bottom: 14px;
+            color: #111;
+            border-left: 4px solid #000;
+            padding-left: 10px;
+        }
+        h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        p, li {
+            font-size: 15px;
+            margin-bottom: 14px;
+            color: #333;
+        }
+        ul, ol {
+            padding-left: 24px;
+            margin-top: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .date-updated {
+            text-align: center;
+            font-style: italic;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #000;
+        }
+        .section-title {
+            text-align: center;
+            font-weight: 800;
+            font-size: 18px;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            background-color: #111;
+            color: #fff;
+            padding: 12px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-contact {
+            margin-top: 50px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .footer-contact h3 {
+            margin-top: 0;
+            text-transform: uppercase;
+            color: #000;
+            border-left: none;
+            padding-left: 0;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #000;
+        }
+        .academic-note {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+            text-align: center;
+            font-style: italic;
+            font-size: 13px;
+            color: #888;
+        }
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            body {
+                background-color: #fff;
+            }
+            .wrapper {
+                padding: 24px 16px 40px 16px;
+                box-shadow: none;
+            }
+            h1 {
+                font-size: 19px;
+            }
+            .sub-title {
+                font-size: 14px;
+            }
+            .section-title {
+                font-size: 15px;
+                padding: 10px;
+            }
+            h2 {
+                font-size: 14px;
+            }
+            p, li {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <aside class="sidebar">
+        <div class="logo-container">
+            <img src="../src/assets/raovat24h_header_logo.png" alt="RaoVat24H Logo">
+        </div>
+        <div class="sidebar-title">ĐIỀU KHOẢN DỊCH VỤ</div>
+        <ul class="menu-list">
+            <li class="menu-item"><a href="#dk-dinhnghia" class="menu-link">1. Định nghĩa thuật ngữ</a></li>
+            <li class="menu-item"><a href="#dk-taikhoan" class="menu-link">2. Điều kiện & Tài khoản</a></li>
+            <li class="menu-item"><a href="#dk-dangtin" class="menu-link">3. Quy định Đăng tin</a></li>
+            <li class="menu-item"><a href="#dk-giaodich" class="menu-link">4. Thanh toán & Gói VIP</a></li>
+            <li class="menu-item"><a href="#dk-mientru" class="menu-link">5. Miễn trừ trách nhiệm</a></li>
+            <li class="menu-item"><a href="#dk-chetai" class="menu-link">6. Chế tài xử lý vi phạm</a></li>
+        </ul>
+    </aside>
+
+    <main class="wrapper">
+        <h1>THỎA THUẬN CUNG CẤP VÀ SỬ DỤNG DỊCH VỤ</h1>
+        <p class="sub-title">Hệ thống Thương mại Điện tử RaoVat24H</p>
+        
+        <div class="date-updated">
+            Có hiệu lực từ: Ngày 01 tháng 01 năm 2026<br>
+            Cập nhật bổ sung lần cuối: Ngày 27 tháng 03 năm 2026
+        </div>
+
+        <p>Chào mừng Quý khách đến với Nền tảng Thương mại Điện tử RaoVat24H (sau đây gọi tắt..."RaoVat24H" hoặc "Nền tảng"). Việc Quý khách truy cập vào Website, tải ứng dụng, cài đặt, truy cập, đăng ký khởi tạo tài khoản hoặc sử dụng bất kỳ tính năng, công cụ, dịch vụ nào thuộc hệ thống đồng nghĩa với việc Quý khách xác nhận đã đọc, hiểu rõ sâu sắc và hoàn toàn chấp thuận tuân thủ toàn bộ các điều khoản, điều kiện được quy định cụ thể trong bản Thỏa thuận này.</p>
+        <p>Bản Thỏa thuận này cấu thành một hợp đồng pháp lý có giá trị ràng buộc giữa Quý khách và Ban quản trị RaoVat24H. Nếu Quý khách không đồng ý với bất kỳ nội dung, điều khoản hoặc sửa đổi bổ sung nào của thỏa thuận này, vui lòng chấm dứt truy cập và gỡ bỏ ứng dụng khỏi thiết bị ngay lập tức.</p>
+
+        <div class="section-title">PHẦN I: ĐIỀU KHOẢN SỬ DỤNG DỊCH VỤ (TERMS OF SERVICE)</div>
+
+        <h2 id="dk-dinhnghia" class="anchor-section">1. Định nghĩa và Giải thích thuật ngữ</h2>
+        <p>1.1. <span class="highlight">Nền tảng/Hệ thống RaoVat24H:</span> Bao gồm ứng dụng di động dành cho hệ điều hành iOS và Android, trang web chính thức, các trang phụ cận, hệ thống API, máy chủ và toàn bộ dịch vụ công nghệ đi kèm thuộc quyền sở hữu, quản lý hợp pháp của RaoVat24H.</p>
+        <p>1.2. <span class="highlight">Người dùng:</span> Là thuật ngữ chung để chỉ bất kỳ cá nhân, tổ chức, pháp nhân nào thực hiện hành vi tạo lập tài khoản, truy cập, duyệt tin, tìm kiếm, đăng tin quảng cáo, hoặc sử dụng bất kỳ tiện ích công nghệ nào được cung cấp trên Nền tảng.</p>
+        <p>1.3. <span class="highlight">Tin đăng/Nội dung số:</span> Tất cả các thông tin dưới dạng văn bản (tiêu đề, mô tả), hình ảnh trực quan, video clip, thông số kỹ thuật, giá cả, thông tin liên lạc do Người dùng chủ động biên soạn, đăng tải và chịu trách nhiệm hiển thị trên Nền tảng nhằm mục đích tiếp thị, mua bán, hoặc trao đổi tài sản, dịch vụ.</p>
+        <p>1.4. <span class="highlight">Tài khoản VIP / Dịch vụ trả phí:</span> Là các gói giải pháp gia tăng giá trị như đẩy tin tự động, ghim tin vị trí ưu tiên, gắn nhãn nổi bật, hoặc nâng cấp hạn mức tài khoản nhằm tối ưu hóa khả năng tiếp cận khách hàng tiềm năng.</p>
+
+        <h2 id="dk-taikhoan" class="anchor-section">2. Điều kiện tham gia và Nghĩa vụ quản lý tài khoản</h2>
+        <p>2.1. <span class="highlight">Độ tuổi quy định:</span> Người dùng khi tham gia thiết lập tài khoản phải từ đủ 15 tuổi trở lên, có đầy đủ năng lực hành vi dân sự để thực hiện các giao dịch theo quy định của pháp luật nước Cộng hòa Xã hội Chủ nghĩa Việt Nam. Đối với các danh mục giao dịch bất động sản, xe cộ, hoặc các tài sản có giá trị lớn mang tính chất đặc thù, Người dùng bắt buộc phải từ đủ 18 tuổi trở lên.</p>
+        <p>2.2. <span class="highlight">Tính chính xác của thông tin:</span> Người dùng cam kết cung cấp thông tin cá nhân chính xác, cập nhật và trung thực tại thời điểm đăng ký (bao gồm họ tên hiển thị, địa chỉ email, và số điện thoại chính chủ đang hoạt động). Thông tin này là cơ sở duy nhất để hệ thống tiến hành xác minh danh tính qua mã OTP và bảo vệ quyền lợi của chính Người dùng khi xảy ra các tranh chấp, lừa đảo hoặc khiếu nại từ bên thứ ba.</p>
+        <p>2.3. <span class="highlight">Trách nhiệm bảo mật thông tin đăng nhập:</span> Người dùng chịu trách nhiệm độc quyền trong việc bảo quản mật khẩu, khóa xác thực và các thông tin quản trị tài khoản. Ban quản trị RaoVat24H miễn trừ toàn bộ trách nhiệm đối với bất kỳ tổn thất, thiệt hại về tài sản, dữ liệu hoặc quyền lợi nào phát sinh từ việc tài khoản bị truy cập trái phép do sự lơ là, chia sẻ mật khẩu hoặc bảo mật kém từ phía Người dùng.</p>
+
+        <h2 id="dk-dangtin" class="anchor-section">3. Quy định nghiêm ngặt về nội dung và Danh mục cấm đăng tải</h2>
+        <p>3.1. <span class="highlight">Danh mục hàng hóa và dịch vụ nghiêm cấm tuyệt đối:</span> Người dùng không được phép đăng tin, quảng cáo, môi giới hoặc thực hiện bất kỳ giao dịch nào liên quan đến các danh mục sau đây trên hệ thống:
+            <ul>
+                <li>Vũ khí quân dụng, vũ khí tự chế, đạn dược, vật liệu nổ, các loại pháo hoa, pháo nổ, vũ khí thô sơ và công cụ hỗ trợ dưới mọi hình thức.</li>
+                <li>Các chất ma túy, chất hướng thần, thuốc kích thích, hóa chất độc hại, tiền chất nằm trong danh mục cấm hoặc hạn chế lưu hành của Nhà nước.</li>
+                <li>Sản phẩm mang tính chất khiêu dâm, đồi trụy, sách báo phản động, ấn phẩm mê tín dị đoan hoặc các tài liệu kích động bạo lực, vi phạm thuần phong mỹ tục Việt Nam.</li>
+                <li>Hàng giả, hàng nhái nhãn hiệu, hàng nhập lậu, hàng không rõ nguồn gốc xuất xứ hoặc bất kỳ sản phẩm nào xâm phạm quyền sở hữu trí tuệ của tổ chức, cá nhân khác.</li>
+                <li>Các loại giấy tờ tùy thân, căn cước công dân, hộ chiếu, bằng cấp, chứng chỉ, sổ đỏ, giấy tờ xe giả mạo hoặc dịch vụ làm giả giấy tờ.</li>
+                <li>Động vật hoang dã, thực vật quý hiếm thuộc danh mục bảo tồn, nội tạng người, hoặc các sản phẩm có nguồn gốc từ việc săn bắt trái phép.</li>
+                <li>Các loại thuốc chữa bệnh cho người, thực phẩm chức năng chưa qua kiểm duyệt, hoặc các dịch vụ y tế, khám chữa bệnh không có giấy phép hành nghề.</li>
+            </ul>
+        </p>
+        <p>3.2. <span class="highlight">Tiêu chuẩn và Quy cách kiểm duyệt nội dung tin đăng:</span>
+            <ul>
+                <li><span class="highlight">Hình ảnh:</span> Hình ảnh tải lên phải là ảnh chụp thực tế của sản phẩm đang giao dịch, có độ nét rõ ràng, không mờ nhòe. Nghiêm cấm sử dụng ảnh mạng mang tính minh họa sai lệch, ảnh có chứa nội dung phản cảm, hoặc ảnh có chèn logo, hình mờ (watermark) chứa thông tin của các nền tảng thương mại điện tử đối thủ.</li>
+                <li><span class="highlight">Tiêu đề và mô tả:</span> Phải viết bằng tiếng Việt có dấu, rõ nghĩa, không chứa các ký tự đặc biệt mang tính chất gây nhiễu. Cấm chèn số điện thoại, đường dẫn liên kết (URL link) dẫn sang hệ thống website bên ngoài vào phần tiêu đề tin đăng hoặc chèn trực tiếp đè lên hình ảnh sản phẩm.</li>
+            </ul>
+        </p>
+        <p>3.3. <span class="highlight">Chống hành vi thao túng và thư rác (Anti-Spam):</span> Nghiêm cấm các hành vi đăng trùng lặp một nội dung sản phẩm nhiều lần (kể cả việc xóa đi đăng lại liên tục), đăng tin sai chuyên mục quy định nhằm trục lợi hiển thị, hoặc sử dụng bất kỳ phần mềm tự động, robot, công cụ (tool/bot) bên thứ ba để can thiệp, tạo lập tin đăng hàng loạt làm quá tải hệ thống máy chủ.</p>
+
+        <h2 id="dk-giaodich" class="anchor-section">4. Cơ chế giao dịch, Thanh toán dịch vụ và Tài khoản VIP</h2>
+        <p>4.1. <span class="highlight">Bản chất dịch vụ trung gian:</span> RaoVat24H vận hành thuần túy như một sàn giao dịch thương mại điện tử trung gian, cung cấp không gian công nghệ để người mua và người bán tự do tìm kiếm và kết nối trực tiếp với nhau. Chúng tôi hoàn toàn không tham gia, không can thiệp và không chịu trách nhiệm đối với bất kỳ giai đoạn nào trong quá trình thỏa thuận giá cả, phương thức thanh toán, giao nhận hàng hóa, hoặc các cam kết bảo hành, đổi trả giữa các bên giao dịch.</p>
+        <p>4.2. <span class="highlight">Chính sách không hoàn phí dịch vụ:</span> Đối với các dịch vụ giá trị gia tăng trả phí (như mua lượt đẩy tin, duy trì vị trí tin VIP, hoặc đăng ký tài khoản doanh nghiệp), Người dùng tự nguyện thực hiện thanh toán qua các cổng thanh toán trực tuyến hoặc ví điện tử được tích hợp chính thức trên Nền tảng. <span class="highlight">Tất cả các khoản phí dịch vụ một khi đã thanh toán thành công sẽ không được hoàn trả dưới bất kỳ hình thức hoặc lý do nào</span>, bao gồm cả trường hợp tin đăng của Người dùng bị hệ thống gỡ bỏ do vi phạm quy chế, hoặc tài khoản bị khóa do vi phạm pháp luật.</p>
+        <p>4.3. <span class="highlight">Quy định sử dụng đặc quyền VIP:</span> Các tính năng, quyền lợi thuộc gói VIP hoặc gói dịch vụ trả phí chỉ có giá trị áp dụng duy nhất cho chính tài khoản thực hiện giao dịch mua gốc. Quyền lợi này nghiêm cấm hành vi chuyển nhượng, cho thuê, tặng lại cho tài khoản khác và không có giá trị quy đổi ngược lại thành tiền mặt hoặc các hiện vật tương đương.</p>
+
+        <h2 id="dk-mientru" class="anchor-section">5. Giới hạn trách nhiệm pháp lý và Từ chối bảo đảm</h2>
+        <p>5.1. RaoVat24H cung cấp toàn bộ hạ tầng kỹ thuật, ứng dụng và dịch vụ trên cơ sở nguyên trạng kỹ thuật hiện tại ("as is") và có sẵn ("as available"). Ban quản trị không đưa ra bất kỳ bảo đảm, cam kết hoặc tuyên bố nào, dù là tường minh hay ngầm hiểu, về tính chính xác tuyệt đối, mức độ tin cậy, tính xác thực hoặc sự an toàn của tất cả các thông tin, hình ảnh do Người dùng tự do tạo lập và tải lên hệ thống.</p>
+        <p>5.2. Trong phạm vi tối đa được pháp luật hiện hành cho phép, RaoVat24H hoàn toàn được miễn trừ mọi trách nhiệm pháp lý, trách nhiệm bồi thường thiệt hại liên quan đến: Chất lượng thực tế của hàng hóa, các hành vi lừa đảo chiếm đoạt tài sản giữa người mua và người bán, sự cố giao nhận hàng, hoặc các tổn thất tài chính, thiệt hại tinh thần, thương mại trực tiếp hay gián tiếp phát sinh từ các mối quan hệ giao dịch dân sự, thương mại do Người dùng tự thiết lập trên hệ thống.</p>
+        <p>5.3. Mặc dù chúng tôi liên tục nâng cấp hệ thống, RaoVat24H không cam kết, bảo đảm rằng Nền tảng sẽ hoạt động liên tục 100% ổn định, không bao giờ bị gián đoạn, không có sai sót kỹ thuật, không có virus, mã độc hoặc hoàn toàn không gặp phải các sự cố bất khả kháng liên quan đến đường truyền internet toàn quốc, nhà cung cấp dịch vụ đám mây hoặc các cuộc tấn công từ chối dịch vụ (DDoS).</p>
+
+        <h2 id="dk-chetai" class="anchor-section">6. Chế tài và Quy trình xử lý vi phạm</h2>
+        <p>Nhằm duy trì môi trường kinh doanh minh bạch và an toàn, Ban quản trị RaoVat24H có toàn quyền áp dụng các biện pháp chế tài nghiêm khắc dưới đây đối với bất kỳ tài khoản nào có hành vi vi phạm điều khoản thỏa thuận hoặc có dấu hiệu lừa đảo, trục lợi mà không cần phải thông báo trước hoặc giải thích lý do:
+            <ol>
+                <li>Từ chối phê duyệt, tạm ẩn hiển thị hoặc xóa bỏ vĩnh viễn tin đăng có nội dung vi phạm quy chế hoặc bị người dùng khác báo cáo (report) có căn cứ.</li>
+                <li>Khóa tạm thời hoặc giới hạn có thời hạn một số tính năng cốt lõi của tài khoản như tính năng đăng tin mới, tính năng trò chuyện trực tuyến (chat), hoặc tính năng đẩy tin.</li>
+                <li>Đình chỉ hoạt động và khóa vĩnh viễn tài khoản người dùng, đồng thời đưa toàn bộ thông tin định danh bao gồm số điện thoại, địa chỉ email, mã thiết bị (Device ID) vào danh sách đen (Blacklist) của hệ thống để ngăn chặn tái đăng ký.</li>
+                <li>Tịch thu toàn bộ số dư dịch vụ hoặc các đặc quyền VIP còn lại trên hệ thống đối với các tài khoản bị khóa do vi phạm nghiêm trọng.</li>
+                <li>Chủ động đóng gói dữ liệu lịch sử, log truy cập và phối hợp cung cấp đầy đủ thông tin cho các Cơ quan Cảnh sát Điều tra, cơ quan Quản lý Thị trường hoặc cơ quan chức năng có thẩm quyền khi phát hiện hành vi có dấu hiệu tội phạm hình sự, lừa đảo công nghệ cao hoặc vi phạm pháp luật nghiêm trọng.</li>
+            </ol>
+        </p>
+
+        <div class="footer-contact">
+            <h3>THÔNG TIN LIÊN HỆ VÀ ĐẠI DIỆN PHÁP LÝ</h3>
+            <p><strong>Ban Quản Trị Hệ Thống Thương Mại Điện Tử RaoVat24H</strong></p>
+            <p><span class="highlight">Địa chỉ văn phòng điều hành:</span> Khu vực Hóc Môn, Thành phố Hồ Chí Minh, Việt Nam.</p>
+            <p><span class="highlight">Bộ phận Chăm sóc Khách hàng & Hỗ trợ Kỹ thuật:</span> support@raovat24h.vn</p>
+            <p><span class="highlight">Bộ phận Pháp chế & Giải quyết Khiếu nại:</span> legal@raovat24h.vn</p>
+            <p style="font-size: 13px; margin-top: 20px; color: #555; line-height: 1.6; text-align: justify;">
+                <em><span class="highlight">Ghi chú pháp lý quan trọng:</span> Bản Thỏa thuận cung cấp và sử dụng dịch vụ này được soạn thảo, giải thích hành vi và chịu sự điều chỉnh độc quyền bởi hệ thống pháp luật hiện hành của nước Cộng hòa Xã hội Chủ nghĩa Việt Nam. Trong trường hợp phát sinh bất kỳ tranh chấp, xung đột lợi ích nào giữa Người dùng và RaoVat24H mà không thể giải quyết thông qua thương lượng, hòa giải thương mại; vụ việc sẽ được đưa ra phân xử tại Tòa án nhân dân có thẩm quyền tại Thành phố Hồ Chí Minh để giải quyết theo đúng trình tự pháp luật.</em>
+            </p>
+        </div>
+
+        <div class="academic-note">
+            * Lưu ý: Đây là sản phẩm thuộc đồ án môn học phục vụ mục đích báo cáo và nghiệm thu qua môn. Tất cả các thông tin, thương hiệu, điều khoản pháp lý, cơ chế hoạt động và chính sách bảo mật hiển thị trên trang này hoàn toàn là nội dung mô phỏng, không có giá trị áp dụng hay ràng buộc trong thực tế pháp lý.
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

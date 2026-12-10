@@ -1,0 +1,118 @@
+/* src/components/CategoryDropdown.module.css */
+
+.categoryDropdownContainer {
+     position: fixed;
+    top: 70px; /* Chiều cao Header */
+    left: 20px;
+    z-index: 1000;
+    width: 600px; /* Chiều rộng tổng thể */
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+     border: 1px solid #ddd;
+    overflow: hidden;
+    max-height: 80vh; /* Giới hạn chiều cao */
+    display: flex;
+    flex-direction: column;
+}
+
+.categoryDropdownTitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 15px 20px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    background-color: #f9f9f9;
+}
+
+.contentWrapper {
+    display: flex;
+    flex-grow: 1;
+    min-height: 400px; /* Chiều cao tối thiểu */
+}
+
+/* CỘT CẤP 1 */
+.mainCategoryColumn {
+    flex: 1;
+    padding: 10px 0;
+    border-right: 1px solid #eee;
+    overflow-y: auto; /* Cho phép cuộn nếu danh mục quá nhiều */
+    background-color: #fff;
+}
+
+.mainCategoryItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    user-select: none; /* Ngăn chọn chữ */
+}
+
+.mainCategoryItem:hover,
+.mainCategoryItem.active {
+    background-color: #fff0d2; /* Màu vàng nhạt khi hover/active */
+    color: #333;
+}
+
+.mainCategoryLeft {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+.categoryIcon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* CỘT CẤP 2 */
+.subCategoryColumn {
+    flex: 1;
+    padding: 10px 0;
+    background-color: #fcfcfc;
+    overflow-y: auto;
+}
+
+.subCategoryItem {
+    display: block;
+    padding: 12px 20px;
+    color: #555;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+    font-size: 0.95rem;
+     cursor: pointer; 
+}
+
+.subCategoryItem:hover {
+    background-color: #eee;
+    color: #000;
+}
+
+.placeholderText {
+    padding: 20px;
+    color: #999;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Style cho nút "Xem tất cả" */
+.viewAll {
+    font-weight: 600;
+    color: #ffba00; /* Màu nhấn */
+    background-color: #fff8e8;
+    padding: 15px 20px !important;
+}
+
+.viewAll:hover {
+    background-color: #ffe6ac;
+}
+
+.subCategorySeparator {
+    height: 1px;
+    background-color: #eee;
+    margin: 5px 0;
+}

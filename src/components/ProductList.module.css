@@ -1,0 +1,121 @@
+.container {
+    /* Tăng chiều rộng tối đa lên, hoặc để 100% nếu muốn full màn */
+    max-width: 1400px; /* Lúc trước là 1200px */
+    width: 95%; /* Chiếm 95% chiều rộng màn hình */
+    margin: 0 auto; /* Căn giữa */
+    padding: 20px 0; /* Bỏ padding 2 bên vì đã có width 95% lo rồi */
+}
+
+.headerSection {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #f4f4f4;
+    padding-bottom: 15px;
+}
+
+.title {
+    font-size: 1.8rem;
+    margin: 0;
+    color: #333;
+    font-weight: 700;
+}
+
+.sortControls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.sortLabel {
+    font-size: 0.9rem;
+    color: #666;
+    margin-right: 5px;
+}
+
+.sortButton {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background-color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #555;
+    transition: all 0.2s ease;
+}
+
+.sortButton:hover {
+    background-color: #f8f9fa;
+    border-color: #ccc;
+}
+
+.sortButton.active {
+    background-color: #ffba00; /* Màu vàng Chợ Tốt */
+    color: white;
+    border-color: #ffba00;
+    font-weight: 600;
+}
+
+.productGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.emptyMessage {
+    text-align: center;
+    margin-top: 50px;
+    color: #777;
+    font-style: italic;
+}
+
+/* --- CSS CHO NÚT XEM THÊM (ĐƯỢC THÊM VÀO) --- */
+.loadMoreButton {
+    padding: 12px 40px; 
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #333333;
+    background-color: #ffba00; /* Màu vàng gốc */
+    border: 1px solid #ffba00;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.loadMoreButton:hover:not(:disabled) {
+    /* Thay đổi mã màu để tạo hiệu ứng tối đi */
+    background-color: #e6a300; /* Vàng tối hơn một chút */
+    border-color: #e6a300; 
+}
+
+.loadMoreButton:disabled {
+    background-color: #f0f0f0;
+    color: #aaaaaa;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+/* ------------------------------------------- */
+
+/* Responsive */
+@media (max-width: 600px) {
+    .headerSection {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .sortControls {
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 5px; /* Cho thanh cuộn nếu cần */
+    }
+    
+    .loadMoreButton {
+        width: 90%; /* Chiếm gần hết chiều rộng trên mobile */
+        font-size: 1rem;
+        padding: 10px 0;
+    }
+}

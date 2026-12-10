@@ -1,0 +1,232 @@
+.dashboard {
+    padding: 24px;
+    width: 100%;
+    overflow-x: hidden; 
+    background-color: #f6f8fb; 
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1d273b;
+    box-sizing: border-box;
+}
+
+.dashboardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.dashboardHeader h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #1d273b;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.loading {
+    padding: 80px 40px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #626976;
+    background-color: #f6f8fb;
+}
+
+/* --- GRID LƯỚI THEO KHUNG TABLER --- */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- STAT CARD PHONG CÁCH TABLER --- */
+.statCard {
+    background: #ffffff;
+    border: 1px solid rgba(4, 32, 69, 0.1);
+    border-radius: 4px;
+    box-shadow: rgba(4, 32, 69, 0.015) 0px 1px 3px 0px, rgba(4, 32, 69, 0.04) 0px 1px 2px 0px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    position: relative;
+    overflow: hidden;
+    min-height: 120px;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.statCard:hover {
+    transform: translateY(-2px);
+    box-shadow: rgba(4, 32, 69, 0.08) 0px 4px 12px 0px;
+}
+
+/* Thanh màu chỉ thị ở đầu Card chuẩn Tabler (card-status-top) */
+.cardStatusTop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+}
+
+.statHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.statTitle {
+    color: #626976; 
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+}
+
+.statIcon {
+    font-size: 1rem; 
+    opacity: 0.6;
+    flex-shrink: 0;
+}
+
+.statBody {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.statValue {
+    font-size: 1.6rem; 
+    font-weight: 600;
+    color: #1d273b;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.statSubtext {
+    font-size: 0.78rem;
+    color: #626976;
+    margin-top: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- CONTAINER BIỂU ĐỒ HỌC THUẬT SẠCH SẼ --- */
+.chartCard {
+    background: #ffffff;
+    border: 1px solid rgba(4, 32, 69, 0.1);
+    border-radius: 4px;
+    box-shadow: rgba(4, 32, 69, 0.015) 0px 1px 3px 0px, rgba(4, 32, 69, 0.04) 0px 1px 2px 0px;
+    padding: 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.chartCardHeader {
+    border-bottom: 1px solid rgba(4, 32, 69, 0.08);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chartCardTitle {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1d273b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chartCardSub {
+    font-size: 0.78rem;
+    color: #626976;
+    font-weight: 400;
+}
+
+/* --- GRID BỐ CỤC BIỂU ĐỒ --- */
+.chartsRow2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.chartsRowFull {
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.chartsRowTriple {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+}
+
+.pieWrapper {
+    height: 260px; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* =========================================
+    📱 RESPONSIVE (Chuẩn lưới CSS Grid)
+   ========================================= */
+
+@media (max-width: 1600px) {
+    .statsGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 1200px) {
+    .chartsRowTriple {
+        grid-template-columns: 1fr 1fr;
+    }
+    .barChart {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 900px) {
+    .statsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .chartsRow2 {
+        grid-template-columns: 1fr;
+    }
+    .chartsRowTriple {
+        grid-template-columns: 1fr;
+    }
+    .barChart {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .statsGrid {
+        grid-template-columns: 1fr;
+    }
+    .dashboardHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

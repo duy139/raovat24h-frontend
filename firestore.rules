@@ -1,0 +1,95 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- HÀM KIỂM TRA QUYỀN HẠN ADMIN ---
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
+             && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // --- LUẬT BẢO MẬT CHO SẢN PHẨM (products) ---
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth.uid == resource.data.authorId || isAdmin();
+    }
+
+    // --- LUẬT BẢO MẬT CHO NGƯỜI DÙNG (users) ---
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update, delete: if request.auth != null && (request.auth.uid == userId || isAdmin());
+
+      match /loginHistory/{historyId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // --- LUẬT BẢO MẬT CHO BÁO CÁO TIN ĐĂNG (post_reports) ---
+    match /post_reports/{reportId} {
+      allow read: if request.auth != null && (resource.data.reporterId == request.auth.uid || isAdmin());
+      allow create: if request.auth != null && request.resource.data.reporterId == request.auth.uid;
+      allow update, delete: if request.auth != null && isAdmin();
+    }
+
+    // --- LUẬT BẢO MẬT CHO BÁO CÁO NGƯỜI DÙNG (user_reports) ---
+    match /user_reports/{reportId} {
+      allow read: if request.auth != null && (resource.data.reporterId == request.auth.uid || isAdmin());
+      allow create: if request.auth != null && request.resource.data.reporterId == request.auth.uid;
+      allow update, delete: if request.auth != null && isAdmin();
+    }
+
+    // --- LUẬT BẢO MẬT CHO CHATROOMS VÀ MESSAGES (chat) ---
+    match /chatrooms/{chatroomId} {
+      allow read, write: if request.auth != null;
+
+      match /messages/{messageId} {
+        allow read, write: if request.auth != null;
+      }
+    }
+
+    // --- LUẬT BẢO MẬT CHO GIAO DỊCH THÀNH CÔNG (successful_deals) ---
+    match /successful_deals/{dealId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && (request.resource.data.buyerId == request.auth.uid || request.resource.data.sellerId == request.auth.uid);
+      allow update, delete: if false;
+    }
+
+    // --- LUẬT CHO THANH TOÁN (transactions) ---
+    match /transactions/{transactionId} {
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // --- LUẬT CHO PAYMENT SESSIONS ---
+    match /payment_sessions/{sessionId} {
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      allow read: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow update: if request.resource.data.status == 'completed';
+    }
+
+    // --- LUẬT NGOẠI LỆ CHO MODERATION LOGS ---
+    match /moderation_logs/{logId} {
+      allow read: if request.auth != null
+                    && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.banLogId == logId;
+      allow write: if false;
+    }
+
+    // --- LUẬT CHO BÌNH LUẬN (comments) ---
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if request.auth.uid == resource.data.userId || isAdmin();
+    }
+
+    // --- LUẬT BẢO MẬT CHO ĐÁNH GIÁ NGƯỜI DÙNG (user_reviews) ---
+    match /user_reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.authorId == request.auth.uid;
+      allow update, delete: if request.auth != null && (resource.data.authorId == request.auth.uid || isAdmin());
+    }
+  }
+}

@@ -1,0 +1,48 @@
+.categorySection {
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+}
+
+.categoryGrid {
+  display: grid;
+  /* THAY ĐỔI DÒNG NÀY */
+  grid-template-columns: repeat(6, 1fr); /* <<== Thần chú chia lưới thành đúng 6 cột bằng nhau */
+  row-gap: 24px; /* Tăng khoảng cách giữa 2 hàng */
+  column-gap: 10px; /* Giảm khoảng cách giữa các cột 1 chút */
+}
+
+.categoryItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  color: #333;
+  transition: transform 0.2s ease-in-out;
+  text-align: center;
+  /* THÊM DÒNG NÀY ĐỂ XÓA GẠCH CHÂN */
+  text-decoration: none;
+}
+
+.categoryItem:hover {
+  /* Thay vì trượt lên, nó sẽ phóng to nhẹ (lớn hơn 105%) */
+  transform: scale(1.05); 
+  
+  /* Thần chú để ghi đè luật gạch chân chung, bắt nó không được gạch chân */
+  text-decoration: none; 
+}
+
+.categoryIcon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.categoryLabel {
+  font-size: 0.9rem;
+  font-weight: 500;
+}

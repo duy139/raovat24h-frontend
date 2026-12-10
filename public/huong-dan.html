@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HƯỚNG DẪN ĐĂNG TIN VÀ QUẢN LÝ TIN ĐĂNG - RaoVat24H</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            word-wrap: break-word;
+        }
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 30px 24px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            border-right: 1px solid rgba(0, 0, 0, 0.08);
+            background-color: rgba(244, 246, 249, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .logo-container img {
+            max-width: 180px;
+            height: auto;
+            object-fit: contain;
+        }
+        .sidebar-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #666;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+        }
+        .menu-item {
+            margin-bottom: 4px;
+        }
+        .menu-link {
+            display: block;
+            padding: 10px 12px;
+            color: #444;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .menu-link:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+            color: #000;
+            padding-left: 16px;
+        }
+        .wrapper {
+            background-color: #fff;
+            padding: 40px 50px 60px 50px;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.02);
+            text-align: justify;
+        }
+        .anchor-section {
+            scroll-margin-top: 30px;
+        }
+        h1 {
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #000;
+            letter-spacing: 0.5px;
+        }
+        .sub-title {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 16px; 
+            margin-top: 0;
+            color: #444;
+        }
+        h2 {
+            text-transform: uppercase;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 35px;
+            margin-bottom: 14px;
+            color: #111;
+            border-left: 4px solid #000;
+            padding-left: 10px;
+        }
+        h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        p, li {
+            font-size: 15px;
+            margin-bottom: 14px;
+            color: #333;
+        }
+        ul, ol {
+            padding-left: 24px;
+            margin-top: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .date-updated {
+            text-align: center;
+            font-style: italic;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #000;
+        }
+        .section-title {
+            text-align: center;
+            font-weight: 800;
+            font-size: 18px;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            background-color: #111;
+            color: #fff;
+            padding: 12px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-contact {
+            margin-top: 50px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .footer-contact h3 {
+            margin-top: 0;
+            text-transform: uppercase;
+            color: #000;
+            border-left: none;
+            padding-left: 0;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #000;
+        }
+        .academic-note {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+            text-align: center;
+            font-style: italic;
+            font-size: 13px;
+            color: #888;
+        }
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            body {
+                background-color: #fff;
+            }
+            .wrapper {
+                padding: 24px 16px 40px 16px;
+                box-shadow: none;
+            }
+            h1 {
+                font-size: 19px;
+            }
+            .sub-title {
+                font-size: 14px;
+            }
+            .section-title {
+                font-size: 15px;
+                padding: 10px;
+            }
+            h2 {
+                font-size: 14px;
+            }
+            p, li {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <aside class="sidebar">
+        <div class="logo-container">
+            <img src="../src/assets/raovat24h_header_logo.png" alt="RaoVat24H Logo">
+        </div>
+        <div class="sidebar-title">HƯỚNG DẪN</div>
+        <ul class="menu-list">
+            <li class="menu-item"><a href="#hd-buoc1" class="menu-link">1. Chuẩn bị thông tin</a></li>
+            <li class="menu-item"><a href="#hd-buoc2" class="menu-link">2. Các bước thao tác</a></li>
+            <li class="menu-item"><a href="#hd-meo" class="menu-link">3. Mẹo bán hàng nhanh</a></li>
+        </ul>
+    </aside>
+
+    <main class="wrapper">
+        <h1>HƯỚNG DẪN ĐĂNG TIN VÀ QUẢN LÝ TIN ĐĂNG</h1>
+        <p class="sub-title">Hệ thống Thương mại Điện tử RaoVat24H</p>
+        
+        <div class="date-updated">
+            Cập nhật lần cuối: Ngày 16 tháng 07 năm 2026
+        </div>
+
+      <h2 id="hd-buoc1" class="anchor-section">1. Chuẩn bị thông tin trước khi đăng</h2>
+      <p>Để tin đăng được duyệt nhanh và thu hút người xem, bạn cần chuẩn bị:</p>
+      <ul>
+        <li><span class="highlight">Hình ảnh:</span> Chụp từ 3-6 bức ảnh rõ nét sản phẩm thực tế dưới nhiều góc độ.</li>
+        <li><span class="highlight">Tiêu đề:</span> Ngắn gọn, súc tích, mô tả đúng trọng tâm sản phẩm (VD: "Bán iPhone 13 Pro Max 256GB màu Xanh, ngoại hình 99%").</li>
+        <li><span class="highlight">Mô tả:</span> Điền đầy đủ tình trạng (mới/cũ), hạn bảo hành, nguồn gốc, các điểm cần lưu ý.</li>
+      </ul>
+
+      <h2 id="hd-buoc2" class="anchor-section">2. Thao tác đăng tin trên hệ thống</h2>
+      <p>Thực hiện theo các bước sau:</p>
+      <ol>
+        <li>Đăng nhập vào tài khoản RaoVat24H.</li>
+        <li>Bấm vào nút <strong>"Đăng tin"</strong> (Biểu tượng dấu + trên ứng dụng hoặc nút màu cam trên Web).</li>
+        <li>Chọn chính xác <span class="highlight">Danh mục</span> sản phẩm bạn muốn bán (VD: Đồ điện tử > Điện thoại).</li>
+        <li>Điền các thông tin đã chuẩn bị ở Bước 1 vào form.</li>
+        <li>Kiểm tra lại vị trí giao dịch, số điện thoại liên hệ.</li>
+        <li>Bấm <strong>"Đăng tin ngay"</strong>. Hệ thống sẽ tiếp nhận và kiểm duyệt trong vòng 5-15 phút.</li>
+      </ol>
+
+      <h2 id="hd-meo" class="anchor-section">3. Mẹo giúp bán hàng nhanh chóng</h2>
+      <p>Để tăng tỷ lệ chốt đơn, bạn nên:</p>
+      <ul>
+        <li>Tham khảo giá các sản phẩm tương tự trên thị trường để đưa ra mức giá cạnh tranh.</li>
+        <li>Điền thông tin mô tả trung thực; sự thành thật về các lỗi nhỏ của sản phẩm cũ sẽ giúp người mua tin tưởng bạn hơn.</li>
+        <li>Thường xuyên kiểm tra tin nhắn nội bộ (Chat) để trả lời người mua kịp thời.</li>
+      </ul>
+    
+        <div class="footer-contact">
+            <h3>THÔNG TIN LIÊN HỆ VÀ ĐẠI DIỆN PHÁP LÝ</h3>
+            <p><strong>Ban Quản Trị Hệ Thống Thương Mại Điện Tử RaoVat24H</strong></p>
+            <p><span class="highlight">Địa chỉ văn phòng điều hành:</span> Khu vực Hóc Môn, Thành phố Hồ Chí Minh, Việt Nam.</p>
+            <p><span class="highlight">Bộ phận Chăm sóc Khách hàng & Hỗ trợ Kỹ thuật:</span> support@raovat24h.vn</p>
+            <p><span class="highlight">Bộ phận Pháp chế & Giải quyết Khiếu nại:</span> legal@raovat24h.vn</p>
+            <p style="font-size: 13px; margin-top: 20px; color: #555; line-height: 1.6; text-align: justify;">
+                <em><span class="highlight">Ghi chú pháp lý quan trọng:</span> Các chính sách và thông tin liên hệ được công bố trên trang này có giá trị lưu hành nội bộ nhằm đảm bảo quyền lợi tốt nhất cho người dùng.</em>
+            </p>
+        </div>
+
+        <div class="academic-note">
+            * Lưu ý: Đây là sản phẩm thuộc đồ án môn học phục vụ mục đích báo cáo và nghiệm thu qua môn.
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

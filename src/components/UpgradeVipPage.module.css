@@ -1,0 +1,195 @@
+/* src/pages/UpgradeVipPage.module.css */
+
+/* --- 1. GENERAL & TYPOGRAPHY --- */
+.container {
+    max-width: 1200px; /* Tăng max-width để chứa 4 cột tốt hơn */
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.title {
+    font-size: 2.5rem;
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 50px;
+}
+
+/* --- 2. PACKAGE GRID (4 CỘT) --- */
+.packageGrid {
+    display: grid;
+    /* Mặc định hiển thị 4 cột */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+/* --- 3. PACKAGE CARD STYLES --- */
+.packageCard {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 30px 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    text-align: left;
+}
+
+/* Hover effect */
+.packageCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Selected state (Màu chủ đạo #fbb700) */
+.packageCard.selected {
+    border-color: #fbb700;
+    box-shadow: 0 0 0 4px rgba(251, 183, 0, 0.5); 
+    transform: translateY(-4px); 
+}
+
+.packageCard h3 {
+    font-size: 1.4rem; /* Giảm kích thước h3 một chút để phù hợp với 4 cột */
+    font-weight: 700;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+/* --- 4. PRICE & DETAILS --- */
+.price {
+    font-size: 2rem; /* Giảm kích thước price một chút */
+    font-weight: 900; 
+    color: #fbb700; 
+    margin: 5px 0 5px 0;
+}
+
+.pricePerMonth {
+    font-size: 1rem;
+    color: #555;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.description {
+    font-size: 0.9rem;
+    color: #777;
+    margin-top: 15px;
+    line-height: 1.5;
+    min-height: 40px; 
+}
+
+/* --- 5. DISCOUNT BADGE --- */
+.discountBadge {
+    position: absolute;
+    top: -10px; 
+    right: 15px;
+    background-color: #ff5e3a; 
+    color: white;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    text-transform: uppercase;
+    z-index: 10;
+}
+
+/* --- 6. CHECKOUT BUTTON --- */
+.checkoutButton {
+    background-color: #fbb700;
+    color: #333; 
+    border: none;
+    padding: 16px 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    min-width: 300px;
+}
+
+.checkoutButton:hover:not(:disabled) {
+    background-color: #fca800; 
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.checkoutButton:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* --- 7. ALREADY VIP CARD --- */
+.alreadyVipCard {
+    background: #fffbe6; 
+    border: 2px solid #ffe082;
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 600px;
+    margin: 40px auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+.alreadyVipCard h2 {
+    color: #fbb700;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+.alreadyVipCard p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+.alreadyVipCard button {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* --- 8. RESPONSIVE ADJUSTMENTS (BREAKPOINTS) --- */
+
+/* Màn hình dưới 1024px: Chuyển sang 2 cột */
+@media (max-width: 1024px) {
+    .packageGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Màn hình dưới 600px: Chuyển sang 1 cột */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 15px;
+        margin: 20px auto;
+    }
+    .packageGrid {
+        grid-template-columns: 1fr; /* 1 cột duy nhất */
+    }
+    .packageCard {
+        text-align: center; /* Căn giữa nội dung card trên di động */
+    }
+    .title {
+        font-size: 2rem;
+    }
+    .subtitle {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+    .checkoutButton {
+        min-width: 90%;
+        font-size: 1.1rem;
+        padding: 15px 0;
+    }
+}

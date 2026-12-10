@@ -1,0 +1,190 @@
+/* src/components/SearchableSelectionDialog.module.css */
+
+.dialogOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: fadeIn 0.25s ease-out;
+}
+
+.dialogContent {
+    background: #ffffff;
+    width: 90%;
+    max-width: 440px;
+    max-height: 85vh;
+    border-radius: 20px; /* Góc bo tròn 20px chuẩn Flutter */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dialogHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.dialogTitle {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1a202c;
+    letter-spacing: -0.3px;
+}
+
+.closeButton {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: #a0aec0;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.closeButton:hover {
+    background-color: #edf2f7;
+    color: #4a5568;
+}
+
+.searchContainer {
+    display: flex;
+    align-items: center;
+    background-color: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 14px;
+    gap: 10px;
+    margin-bottom: 16px;
+    transition: all 0.2s ease;
+}
+
+.searchContainer:focus-within {
+    border-color: #ffba00;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 186, 0, 0.15);
+}
+
+.searchIcon {
+    color: #a0aec0;
+    font-size: 0.95rem;
+}
+
+.searchInput {
+    border: none;
+    background: none;
+    width: 100%;
+    font-size: 0.95rem;
+    color: #2d3748;
+    outline: none;
+}
+
+.searchInput::placeholder {
+    color: #a0aec0;
+}
+
+.optionsList {
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 4px;
+    max-height: 380px;
+    /* Custom scrollbar */
+}
+
+.optionsList::-webkit-scrollbar {
+    width: 6px;
+}
+
+.optionsList::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.optionsList::-webkit-scrollbar-thumb {
+    background: #dcdcdc;
+    border-radius: 3px;
+}
+
+.optionsList::-webkit-scrollbar-thumb:hover {
+    background: #c0c0c0;
+}
+
+.optionItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    background-color: transparent;
+}
+
+.optionItem:hover {
+    background-color: #f7fafc;
+}
+
+.optionLabel {
+    font-size: 0.95rem;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.optionItemSelected {
+    background-color: #fff8e6 !important;
+}
+
+.optionItemSelected .optionLabel {
+    color: #ff8800;
+    font-weight: 600;
+}
+
+.checkIcon {
+    color: #ffba00;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.noResults {
+    text-align: center;
+    padding: 24px 0;
+    color: #a0aec0;
+    font-size: 0.95rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

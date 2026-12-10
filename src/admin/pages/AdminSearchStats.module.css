@@ -1,0 +1,316 @@
+/* src/admin/pages/AdminSearchStats.module.css */
+/* ==============================
+   🌟 Admin Search Stats - Tabler Style
+   ============================== */
+
+.searchStats {
+    padding-bottom: 40px;
+    width: 100%;
+    overflow-x: hidden; 
+    background-color: transparent; 
+}
+
+.searchStats h1 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+    color: #1d273b;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.loading {
+    padding: 80px 40px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #626976;
+}
+
+/* --- 1. STATS GRID (Thẻ thống kê) --- */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+    width: 100%; 
+    box-sizing: border-box; 
+}
+
+@media (max-width: 1200px) {
+    .statsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .statsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.statCard {
+    background: #ffffff;
+    border: 1px solid rgba(4, 32, 69, 0.1);
+    border-radius: 4px;
+    box-shadow: rgba(4, 32, 69, 0.015) 0px 1px 3px 0px, rgba(4, 32, 69, 0.04) 0px 1px 2px 0px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    gap: 15px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-height: 90px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+.statCard:hover {
+    transform: translateY(-2px);
+    box-shadow: rgba(4, 32, 69, 0.08) 0px 4px 12px 0px;
+}
+
+.statIcon {
+    font-size: 1.4rem; 
+    opacity: 0.6;
+    flex-shrink: 0;
+}
+
+.statInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.statTitle {
+    color: #626976; 
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+}
+
+.statValue {
+    font-size: 1.4rem; 
+    font-weight: 600;
+    color: #1d273b;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.statSubtext {
+    font-size: 0.78rem;
+    color: #626976;
+}
+
+/* --- 2. BẢNG HOẠT ĐỘNG GẦN ĐÂY --- */
+.tableSection {
+    background: #ffffff;
+    padding: 24px;
+    border: 1px solid rgba(4, 32, 69, 0.1);
+    border-radius: 4px;
+    box-shadow: rgba(4, 32, 69, 0.015) 0px 1px 3px 0px, rgba(4, 32, 69, 0.04) 0px 1px 2px 0px;
+    margin-top: 30px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.tableSection h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1d273b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tableContainer {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 4px;
+    border: 1px solid rgba(4, 32, 69, 0.08);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    background-color: transparent;
+}
+
+.table th {
+    background-color: #f6f8fb;
+    color: #626976;
+    font-weight: 600;
+    padding: 10px 16px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid rgba(4, 32, 69, 0.1);
+}
+
+.table td {
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    border-bottom: 1px solid rgba(4, 32, 69, 0.06);
+    color: #1d273b;
+    vertical-align: middle;
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.table tr:hover td {
+    background-color: #f8fafc;
+}
+
+.guestBadge {
+    display: inline-block;
+    padding: 2px 6px;
+    background-color: rgba(98, 105, 118, 0.1);
+    color: #626976;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.userBadge {
+    display: inline-block;
+    padding: 2px 6px;
+    background-color: rgba(32, 107, 196, 0.1);
+    color: #206bc4;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.categoryTag {
+    display: inline-block;
+    padding: 2px 6px;
+    background-color: rgba(112, 72, 232, 0.1);
+    color: #7048e8;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* =========================================
+   🌟 CSS CHO BỘ LỌC CỘT (COLUMN FILTER) & HIỂN THỊ CỘT (COLUMN PICKER)
+   ========================================= */
+
+.filterRow td {
+    padding: 6px 10px !important;
+    background-color: #fafbfc;
+}
+
+.colFilterInput {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 12px;
+    border: 1px solid rgba(4, 32, 69, 0.1);
+    border-radius: 4px;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.2s ease;
+    background-color: #ffffff;
+    color: #1d273b;
+}
+
+.colFilterInput:focus {
+    border-color: #206bc4;
+    box-shadow: 0 0 0 3px rgba(32, 107, 196, 0.1);
+}
+
+.colFilterSelect {
+    width: 100%;
+    padding: 5px 8px;
+    font-size: 12px;
+    border: 1px solid rgba(4, 32, 69, 0.1);
+    border-radius: 4px;
+    background-color: #ffffff;
+    outline: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    color: #1d273b;
+}
+
+.colFilterSelect:focus {
+    border-color: #206bc4;
+}
+
+/* Column Visibility Toggle */
+.columnSelectorWrapper {
+    position: relative;
+    display: inline-block;
+    z-index: 100;
+}
+
+.columnSelectorBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background-color: #fff;
+    border: 1px solid rgba(4, 32, 69, 0.15);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #1d273b;
+    transition: all 0.2s ease;
+}
+
+.columnSelectorBtn:hover {
+    background-color: #f6f8fb;
+}
+
+.columnSelectorDropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    background-color: #fff;
+    border: 1px solid rgba(4, 32, 69, 0.1);
+    border-radius: 4px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    min-width: 200px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 8px 0;
+    z-index: 1000;
+}
+
+.dropdownOption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: #1d273b;
+    transition: background-color 0.2s;
+    user-select: none;
+}
+
+.dropdownOption:hover {
+    background-color: #f6f8fb;
+}
+
+.dropdownOption input {
+    cursor: pointer;
+    accent-color: #206bc4;
+    width: 15px;
+    height: 15px;
+}
+
+.columnSelectorDropdown hr {
+    margin: 8px 0;
+    border: 0;
+    border-top: 1px solid rgba(4, 32, 69, 0.08);
+}

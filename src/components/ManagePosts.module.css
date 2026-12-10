@@ -1,0 +1,335 @@
+/* src/components/ManagePosts.module.css - TẬN DỤNG KHÔNG GIAN MAIN */
+
+/* Điều chỉnh padding ngang để nội dung rộng hơn - BỎ HẾT LỀ NGANG */
+.managePostsLayout {
+    margin: 2rem 0;
+    padding: 0; /* Đã loại bỏ padding ngang (lề 2 bên) */
+}
+
+/* Header, Main Content sẽ dùng chung padding ngang của Layout */
+.header {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+/* --- Breadcrumb & Typography --- */
+.breadcrumb {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 20px;
+}
+.breadcrumb a {
+    color: #007bff;
+    text-decoration: none;
+}
+.breadcrumb span {
+    margin: 0 5px;
+}
+
+/* === HEADER (Dashboard Top Section) === */
+.topSection {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    gap: 30px; 
+    margin-bottom: 10px;
+}
+
+.userInfo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0; 
+}
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+.userName {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* === SEARCH BAR === */
+.searchBarHeader {
+    display: flex;
+    align-items: center;
+    background-color: #f5f5f5; 
+    border-radius: 8px; 
+    width: 100%;
+    max-width: 500px; 
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.searchBarHeader:focus-within {
+    border-color: #ffba00; 
+}
+
+.searchInputHeader {
+    flex: 1;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    padding: 12px 10px;
+    font-size: 1rem;
+}
+
+.searchButtonHeader {
+    background-color: #ffba00; 
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    margin: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: black;
+    transition: background-color 0.2s;
+}
+.searchButtonHeader:hover {
+    background-color: #e6a800;
+}
+/* === KẾT THÚC KHU VỰC SEARCH BAR === */
+
+/* --- Main Content Area --- */
+.mainContent {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.tabNav {
+    display: flex;
+    border-bottom: 1px solid #ddd;
+    overflow-x: auto;
+}
+
+.tabButton {
+    padding: 15px 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #666;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-bottom-color 0.2s;
+}
+
+.tabButtonActive {
+    color: #ff8800; 
+    border-bottom-color: #ff8800;
+    font-weight: 700;
+}
+
+.postListContainer {
+    padding: 20px;
+}
+
+/* --- Post List Items --- */
+.postList { display: flex; flex-direction: column; gap: 15px; }
+.postItem { 
+    display: flex; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+    padding: 15px; 
+    gap: 15px; 
+    align-items: center; 
+    transition: background-color 0.2s; 
+}
+.postItem:hover { background-color: #fcfcfc; }
+.postImage { width: 100px; height: 100px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+.postInfo { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.postTitle { font-size: 1.2rem; font-weight: bold; color: #333; text-decoration: none; }
+.postTitle:hover { text-decoration: underline; color: #ff8800; }
+.postPrice { color: #d0021b; font-weight: bold; margin: 0; }
+.postStatus { color: #666; font-size: 0.9rem; margin: 0; }
+.postActions { display: flex; flex-direction: column; gap: 8px; min-width: 140px; }
+.actionButton { padding: 8px 12px; border-radius: 5px; cursor: pointer; border: none; color: white; font-weight: 500; transition: opacity 0.2s; }
+.actionButton:hover { opacity: 0.85; }
+.editButton { background-color: #007bff; }
+.hideButton { background-color: #6c757d; }
+.relistButton { background-color: #28a745; }
+.deleteButton { background-color: #dc3545; }
+.paymentButton { background-color: #ff8800; } 
+.soldTag, .pendingTag { 
+    font-weight: bold; 
+    padding: 6px 10px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+.soldTag { background-color: #f8d7da; color: #721c24; }
+.pendingTag { background-color: #d1ecf1; color: #0c5460; }
+
+
+.emptyState {
+    text-align: center;
+    padding: 50px;
+    color: #888;
+}
+
+.draftTitleButton {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #007bff;
+    cursor: pointer;
+    text-align: left;
+}
+.draftTitleButton:hover {
+    text-decoration: underline;
+}
+
+/* === STYLE CHO MODAL ẨN TIN MỚI === */
+
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modalContent {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modalTitle {
+    color: #333;
+    margin-top: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.modalSubtitle {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+.modalActions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.modalButton {
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.soldButton {
+    background-color: #dc3545; 
+}
+
+.archiveButton {
+    background-color: #007bff; 
+}
+
+.modalReason {
+    font-weight: normal;
+    font-size: 0.85rem;
+    opacity: 0.9;
+    margin-top: 3px;
+}
+
+.modalCloseButton {
+    width: 100%;
+    padding: 10px;
+    background: #f0f0f0;
+    color: #666;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Responsive Cho Dashboard --- */
+@media (max-width: 850px) {
+    .topSection {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .searchBarHeader {
+        max-width: 100%; 
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Giữ nguyên 10px padding trên mobile - CŨ */
+    /* .managePostsLayout {
+        padding: 0 10px; 
+    } */
+
+    /* CHỈNH SỬA CHO MOBILE: Loại bỏ padding ngang trên mobile (nếu muốn) */
+    .managePostsLayout {
+        padding: 0; 
+    }
+
+    .postItem {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .postImage {
+        width: 100%;
+        height: auto;
+        max-height: 150px;
+    }
+    .postActions {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 10px;
+        min-width: auto;
+    }
+    .actionButton {
+        flex: 1; 
+        min-width: 45%;
+        text-align: center;
+    }
+    .modalContent {
+        padding: 20px;
+    }
+}

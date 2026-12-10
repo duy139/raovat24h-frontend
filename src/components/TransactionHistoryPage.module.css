@@ -1,0 +1,54 @@
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.historyTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.historyTable th, .historyTable td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+.historyTable th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.historyTable tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.amount {
+    font-weight: bold;
+    color: #28a745;
+}
+
+.transactionId {
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.typeVip, .typeBoost {
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.typeVip {
+    background-color: #ffc107;
+}
+
+.typeBoost {
+    background-color: #17a2b8;
+}

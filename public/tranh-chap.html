@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CƠ CHẾ GIẢI QUYẾT TRANH CHẤP VÀ KHIẾU NẠI - RaoVat24H</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            word-wrap: break-word;
+        }
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 30px 24px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            border-right: 1px solid rgba(0, 0, 0, 0.08);
+            background-color: rgba(244, 246, 249, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .logo-container img {
+            max-width: 180px;
+            height: auto;
+            object-fit: contain;
+        }
+        .sidebar-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #666;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+        }
+        .menu-item {
+            margin-bottom: 4px;
+        }
+        .menu-link {
+            display: block;
+            padding: 10px 12px;
+            color: #444;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .menu-link:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+            color: #000;
+            padding-left: 16px;
+        }
+        .wrapper {
+            background-color: #fff;
+            padding: 40px 50px 60px 50px;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.02);
+            text-align: justify;
+        }
+        .anchor-section {
+            scroll-margin-top: 30px;
+        }
+        h1 {
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #000;
+            letter-spacing: 0.5px;
+        }
+        .sub-title {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 16px; 
+            margin-top: 0;
+            color: #444;
+        }
+        h2 {
+            text-transform: uppercase;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 35px;
+            margin-bottom: 14px;
+            color: #111;
+            border-left: 4px solid #000;
+            padding-left: 10px;
+        }
+        h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        p, li {
+            font-size: 15px;
+            margin-bottom: 14px;
+            color: #333;
+        }
+        ul, ol {
+            padding-left: 24px;
+            margin-top: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .date-updated {
+            text-align: center;
+            font-style: italic;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #000;
+        }
+        .section-title {
+            text-align: center;
+            font-weight: 800;
+            font-size: 18px;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            background-color: #111;
+            color: #fff;
+            padding: 12px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-contact {
+            margin-top: 50px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .footer-contact h3 {
+            margin-top: 0;
+            text-transform: uppercase;
+            color: #000;
+            border-left: none;
+            padding-left: 0;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #000;
+        }
+        .academic-note {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+            text-align: center;
+            font-style: italic;
+            font-size: 13px;
+            color: #888;
+        }
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            body {
+                background-color: #fff;
+            }
+            .wrapper {
+                padding: 24px 16px 40px 16px;
+                box-shadow: none;
+            }
+            h1 {
+                font-size: 19px;
+            }
+            .sub-title {
+                font-size: 14px;
+            }
+            .section-title {
+                font-size: 15px;
+                padding: 10px;
+            }
+            h2 {
+                font-size: 14px;
+            }
+            p, li {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <aside class="sidebar">
+        <div class="logo-container">
+            <img src="../src/assets/raovat24h_header_logo.png" alt="RaoVat24H Logo">
+        </div>
+        <div class="sidebar-title">TRANH CHẤP</div>
+        <ul class="menu-list">
+            <li class="menu-item"><a href="#tc-nguyentac" class="menu-link">1. Nguyên tắc giải quyết</a></li>
+            <li class="menu-item"><a href="#tc-quytrinh" class="menu-link">2. Quy trình khiếu nại</a></li>
+            <li class="menu-item"><a href="#tc-trachnhiem" class="menu-link">3. Vai trò của RaoVat24H</a></li>
+        </ul>
+    </aside>
+
+    <main class="wrapper">
+        <h1>CƠ CHẾ GIẢI QUYẾT TRANH CHẤP VÀ KHIẾU NẠI</h1>
+        <p class="sub-title">Hệ thống Thương mại Điện tử RaoVat24H</p>
+        
+        <div class="date-updated">
+            Cập nhật lần cuối: Ngày 16 tháng 07 năm 2026
+        </div>
+
+      <h2 id="tc-nguyentac" class="anchor-section">1. Nguyên tắc giải quyết tranh chấp</h2>
+      <p>RaoVat24H luôn đề cao cách thức giải quyết tranh chấp thông qua thương lượng và hòa giải giữa các bên liên quan nhằm duy trì sự tin cậy của thành viên vào chất lượng dịch vụ của nền tảng.</p>
+      <p>Mọi khiếu nại phát sinh trong quá trình giao dịch (hàng hóa không đúng mô tả, lừa đảo chuyển tiền không giao hàng...) phải được thực hiện một cách trung thực, có bằng chứng xác thực đi kèm.</p>
+
+      <h2 id="tc-quytrinh" class="anchor-section">2. Quy trình gửi và xử lý khiếu nại</h2>
+      <p>Khi phát sinh tranh chấp, các bước xử lý được thực hiện như sau:</p>
+      <ol>
+        <li><span class="highlight">Bước 1:</span> Thành viên gửi khiếu nại tới Ban quản trị qua email CSKH: support@raovat24h.vn hoặc sử dụng tính năng "Báo cáo tin đăng" tích hợp sẵn tại giao diện của mỗi tin bài.</li>
+        <li><span class="highlight">Bước 2:</span> Bộ phận Pháp chế và CSKH sẽ tiếp nhận khiếu nại. Tùy theo tính chất vụ việc, RaoVat24H sẽ yêu cầu người khiếu nại cung cấp các bằng chứng (ảnh chụp màn hình chat, biên lai chuyển tiền, hình ảnh sản phẩm).</li>
+        <li><span class="highlight">Bước 3:</span> RaoVat24H tiến hành đóng băng tạm thời tài khoản bị khiếu nại để xác minh. Yêu cầu chủ tài khoản bị khiếu nại giải trình trong vòng 48 giờ.</li>
+        <li><span class="highlight">Bước 4:</span> Nếu xác định có hành vi lừa đảo/vi phạm, RaoVat24H sẽ khóa vĩnh viễn tài khoản vi phạm. Trường hợp vụ việc có dấu hiệu hình sự, RaoVat24H sẽ hướng dẫn người khiếu nại gửi hồ sơ tới Cơ quan Công an và phối hợp cung cấp dữ liệu (log hệ thống, IP, định danh) khi có yêu cầu từ cơ quan chức năng.</li>
+      </ol>
+
+      <h2 id="tc-trachnhiem" class="anchor-section">3. Vai trò và giới hạn trách nhiệm của RaoVat24H</h2>
+      <p>RaoVat24H là nền tảng trung gian kết nối người mua và người bán. Chúng tôi không trực tiếp can thiệp vào quá trình giao dịch tài sản giữa hai bên. Do đó, RaoVat24H KHÔNG có thẩm quyền tài phán cũng như KHÔNG chịu trách nhiệm bồi thường thiệt hại tài sản cho các bên.</p>
+      <p>Trách nhiệm của chúng tôi là hỗ trợ cung cấp thông tin, đóng vai trò hòa giải viên và áp dụng các biện pháp chế tài hệ thống (khóa tài khoản, cảnh báo) đối với các hành vi sai phạm được chứng minh.</p>
+    
+        <div class="footer-contact">
+            <h3>THÔNG TIN LIÊN HỆ VÀ ĐẠI DIỆN PHÁP LÝ</h3>
+            <p><strong>Ban Quản Trị Hệ Thống Thương Mại Điện Tử RaoVat24H</strong></p>
+            <p><span class="highlight">Địa chỉ văn phòng điều hành:</span> Khu vực Hóc Môn, Thành phố Hồ Chí Minh, Việt Nam.</p>
+            <p><span class="highlight">Bộ phận Chăm sóc Khách hàng & Hỗ trợ Kỹ thuật:</span> support@raovat24h.vn</p>
+            <p><span class="highlight">Bộ phận Pháp chế & Giải quyết Khiếu nại:</span> legal@raovat24h.vn</p>
+            <p style="font-size: 13px; margin-top: 20px; color: #555; line-height: 1.6; text-align: justify;">
+                <em><span class="highlight">Ghi chú pháp lý quan trọng:</span> Các chính sách và thông tin liên hệ được công bố trên trang này có giá trị lưu hành nội bộ nhằm đảm bảo quyền lợi tốt nhất cho người dùng.</em>
+            </p>
+        </div>
+
+        <div class="academic-note">
+            * Lưu ý: Đây là sản phẩm thuộc đồ án môn học phục vụ mục đích báo cáo và nghiệm thu qua môn.
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

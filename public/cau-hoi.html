@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CÂU HỎI THƯỜNG GẶP (FAQ) - RaoVat24H</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            word-wrap: break-word;
+        }
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 30px 24px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            border-right: 1px solid rgba(0, 0, 0, 0.08);
+            background-color: rgba(244, 246, 249, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .logo-container img {
+            max-width: 180px;
+            height: auto;
+            object-fit: contain;
+        }
+        .sidebar-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #666;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+        }
+        .menu-item {
+            margin-bottom: 4px;
+        }
+        .menu-link {
+            display: block;
+            padding: 10px 12px;
+            color: #444;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .menu-link:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+            color: #000;
+            padding-left: 16px;
+        }
+        .wrapper {
+            background-color: #fff;
+            padding: 40px 50px 60px 50px;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.02);
+            text-align: justify;
+        }
+        .anchor-section {
+            scroll-margin-top: 30px;
+        }
+        h1 {
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #000;
+            letter-spacing: 0.5px;
+        }
+        .sub-title {
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 16px; 
+            margin-top: 0;
+            color: #444;
+        }
+        h2 {
+            text-transform: uppercase;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 35px;
+            margin-bottom: 14px;
+            color: #111;
+            border-left: 4px solid #000;
+            padding-left: 10px;
+        }
+        h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        p, li {
+            font-size: 15px;
+            margin-bottom: 14px;
+            color: #333;
+        }
+        ul, ol {
+            padding-left: 24px;
+            margin-top: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .date-updated {
+            text-align: center;
+            font-style: italic;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #000;
+        }
+        .section-title {
+            text-align: center;
+            font-weight: 800;
+            font-size: 18px;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            background-color: #111;
+            color: #fff;
+            padding: 12px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-contact {
+            margin-top: 50px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .footer-contact h3 {
+            margin-top: 0;
+            text-transform: uppercase;
+            color: #000;
+            border-left: none;
+            padding-left: 0;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #000;
+        }
+        .academic-note {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+            text-align: center;
+            font-style: italic;
+            font-size: 13px;
+            color: #888;
+        }
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            body {
+                background-color: #fff;
+            }
+            .wrapper {
+                padding: 24px 16px 40px 16px;
+                box-shadow: none;
+            }
+            h1 {
+                font-size: 19px;
+            }
+            .sub-title {
+                font-size: 14px;
+            }
+            .section-title {
+                font-size: 15px;
+                padding: 10px;
+            }
+            h2 {
+                font-size: 14px;
+            }
+            p, li {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <aside class="sidebar">
+        <div class="logo-container">
+            <img src="../src/assets/raovat24h_header_logo.png" alt="RaoVat24H Logo">
+        </div>
+        <div class="sidebar-title">FAQ</div>
+        <ul class="menu-list">
+            <li class="menu-item"><a href="#faq-dangtin" class="menu-link">1. Vấn đề đăng tin</a></li>
+            <li class="menu-item"><a href="#faq-taikhoan" class="menu-link">2. Vấn đề tài khoản</a></li>
+            <li class="menu-item"><a href="#faq-thanhtoan" class="menu-link">3. Vấn đề nạp tiền & VIP</a></li>
+        </ul>
+    </aside>
+
+    <main class="wrapper">
+        <h1>CÂU HỎI THƯỜNG GẶP (FAQ)</h1>
+        <p class="sub-title">Hệ thống Thương mại Điện tử RaoVat24H</p>
+        
+        <div class="date-updated">
+            Cập nhật lần cuối: Ngày 16 tháng 07 năm 2026
+        </div>
+
+      <h2 id="faq-dangtin" class="anchor-section">1. Các câu hỏi về Đăng tin</h2>
+      <h3>1.1 Tại sao tin đăng của tôi bị từ chối?</h3>
+      <p>Tin của bạn có thể bị từ chối do một trong các lý do sau: Hình ảnh tải lên không hợp lệ (ảnh mờ, ảnh lấy từ mạng, ảnh chứa watermark của bên thứ 3), Tiêu đề hoặc mô tả chứa từ ngữ nhạy cảm, cấm kỵ, hoặc bạn đang đăng bán sản phẩm thuộc danh mục cấm giao dịch.</p>
+      
+      <h3>1.2 Làm sao để tin của tôi lên trang nhất?</h3>
+      <p>Tin đăng mới sẽ tự động hiển thị ở đầu danh sách theo thời gian thực. Theo thời gian khi có nhiều tin mới hơn, tin của bạn sẽ bị đẩy xuống. Bạn có thể sử dụng dịch vụ "Đẩy tin" (trả phí) để đưa tin lên lại vị trí đầu tiên nhằm tăng hiệu quả tiếp cận người mua.</p>
+
+      <h2 id="faq-taikhoan" class="anchor-section">2. Các câu hỏi về Tài khoản</h2>
+      <h3>2.1 Làm sao để đổi số điện thoại đã đăng ký?</h3>
+      <p>Hiện tại, để đảm bảo tính xác thực và an toàn giao dịch, hệ thống chưa hỗ trợ tự đổi số điện thoại. Mỗi số điện thoại đại diện cho một danh tính người bán. Nếu bạn mất số điện thoại, vui lòng liên hệ CSKH và cung cấp CMND/CCCD để được hỗ trợ.</p>
+
+      <h3>2.2 Tại sao tài khoản của tôi bị khóa?</h3>
+      <p>Tài khoản bị khóa thường do các hành vi vi phạm Quy chế hoạt động như: đăng tin rác (spam) liên tục, bị nhiều người dùng khác báo cáo lừa đảo, hoặc có dấu hiệu bán hàng giả/hàng cấm.</p>
+
+      <h2 id="faq-thanhtoan" class="anchor-section">3. Các câu hỏi về Nạp tiền & Gói VIP</h2>
+      <h3>3.1 Nạp tiền vào tài khoản mất bao lâu?</h3>
+      <p>Các giao dịch thanh toán qua cổng VNPay/Momo/ZaloPay thường được xử lý tức thì. Số dư sẽ cập nhật ngay trong tài khoản của bạn sau khi giao dịch báo thành công.</p>
+      <h3>3.2 Tôi có thể rút tiền thừa ra không?</h3>
+      <p>Không. Số dư trên hệ thống (Đồng RaoVat) chỉ được sử dụng để thanh toán các dịch vụ trên Nền tảng và không có giá trị quy đổi ngược ra tiền mặt.</p>
+    
+        <div class="footer-contact">
+            <h3>THÔNG TIN LIÊN HỆ VÀ ĐẠI DIỆN PHÁP LÝ</h3>
+            <p><strong>Ban Quản Trị Hệ Thống Thương Mại Điện Tử RaoVat24H</strong></p>
+            <p><span class="highlight">Địa chỉ văn phòng điều hành:</span> Khu vực Hóc Môn, Thành phố Hồ Chí Minh, Việt Nam.</p>
+            <p><span class="highlight">Bộ phận Chăm sóc Khách hàng & Hỗ trợ Kỹ thuật:</span> support@raovat24h.vn</p>
+            <p><span class="highlight">Bộ phận Pháp chế & Giải quyết Khiếu nại:</span> legal@raovat24h.vn</p>
+            <p style="font-size: 13px; margin-top: 20px; color: #555; line-height: 1.6; text-align: justify;">
+                <em><span class="highlight">Ghi chú pháp lý quan trọng:</span> Các chính sách và thông tin liên hệ được công bố trên trang này có giá trị lưu hành nội bộ nhằm đảm bảo quyền lợi tốt nhất cho người dùng.</em>
+            </p>
+        </div>
+
+        <div class="academic-note">
+            * Lưu ý: Đây là sản phẩm thuộc đồ án môn học phục vụ mục đích báo cáo và nghiệm thu qua môn.
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

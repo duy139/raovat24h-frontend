@@ -1,0 +1,56 @@
+/* src/index.css */
+
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  /* Nền trắng, chữ đen làm mặc định */
+  color: #213547;
+  background-color: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  /* Xóa display: flex và place-items: center để trang có thể cuộn bình thường */
+  background-color: #f4f4f4;
+  min-width: 320px;
+}
+
+a {
+  font-weight: 500;
+  color: #007bff; /* Đổi màu link cho giống Chợ Tốt */
+  text-decoration: none; /* Bỏ gạch chân mặc định */
+}
+a:hover {
+  text-decoration: underline; /* Thêm gạch chân khi hover */
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #f9f9f9; /* Màu nền sáng */
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #007bff; /* Viền xanh khi hover */
+}
+
+/* Reset lại để các component tự định nghĩa style */
+#root {
+  width: 100%;
+}
